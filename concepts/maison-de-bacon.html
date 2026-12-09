@@ -93,6 +93,7 @@ h2{font-size:40px}
 
 <script>
 (function(){
+if(window.top!==window&&matchMedia('(hover:hover)').matches){document.documentElement.style.scrollSnapType='none';addEventListener('wheel',function(e){e.preventDefault();parent.scrollBy(0,e.deltaY)},{passive:false});}
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var s=document.querySelectorAll('.slide'),k=0;
 if(!reduce)setInterval(function(){s[k].classList.remove('on');k=(k+1)%s.length;s[k].classList.add('on')},6000);
