@@ -153,7 +153,7 @@ body{margin:0;background:#F7F7F5}a{color:inherit}button{font-family:inherit;curs
 .seq{--pw:min(250px,56vw);--ph:calc((var(--pw) - 18px) / .458 + 18px);--run:95vh;height:calc(var(--ph) + var(--run));margin-top:clamp(32px,5vw,64px);view-timeline-name:--seq;view-timeline-axis:block}
 .seq-stage{position:sticky;top:calc(50vh - var(--ph) / 2);height:var(--ph);display:grid;place-items:center}
 .seq .fr{grid-area:1/1;width:var(--pw);animation-timeline:--seq;animation-range:cover calc(var(--ph) * .3) cover calc(50vh + var(--ph) / 2 + var(--run));animation-fill-mode:both;animation-timing-function:linear}
-.seq .dev-ph{box-sizing:border-box;width:100%}.seq .fr:not(.first):not(.last) .dev-ph{box-shadow:inset 0 0 0 1.5px #4a4a4d,0 1px 0 1px #0b0b0c}
+.seq .dev-ph{box-sizing:border-box;width:100%}.seq .fr .dev-ph{box-shadow:inset 0 0 0 1.5px #4a4a4d,0 1px 0 1px #0b0b0c,0 34px 30px -26px rgba(17,18,20,.45),0 12px 24px -16px rgba(17,18,20,.25)}
 .scr3{position:relative;width:100%;aspect-ratio:.458;border-radius:28px;overflow:hidden}
 .scr3 i{position:absolute;display:block;box-sizing:border-box}
 .scr3 svg.ck{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
