@@ -620,7 +620,7 @@ function player(root,frame,o){var TT=[],tick,q=function(s){return [].slice.call(
   at(e3,function(){q('.late').forEach(function(e){e.classList.add('in')})});
   }
  var on=false;
- new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.15&&!on){on=true;play()}else if(e.intersectionRatio===0&&on){on=false;reset()}})},{threshold:[0,.15]}).observe(frame);
+ new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.15&&!on){on=true;play()}})},{threshold:[0,.15]}).observe(frame);
  return play}
 function fit(el,host,img){var c=getComputedStyle(host);el.style.top=c.paddingTop;el.style.left=c.paddingLeft;el.style.right=c.paddingRight;el.style.bottom=c.paddingBottom;el.style.borderRadius=getComputedStyle(img).borderRadius}
 var aft=document.querySelector('#teams [data-k=t][data-v=after]'),duo=aft&&aft.querySelector('.pf-duo');
@@ -731,7 +731,7 @@ function dots(root,top,right){return el(root,'dots'+(right?' me':''),top,'<i></i
 function player(root,frame,steps,stat){var T=[],on=false;
  function reset(){T.forEach(clearTimeout);T=[];[].forEach.call(root.querySelectorAll('.it'),function(e){e.classList.remove('in')});steps.forEach(function(s){if(s.reset)s.reset()});(stat||[]).forEach(function(e){e.style.transition='none';e.classList.add('in');void e.offsetWidth;e.style.transition=''})}
  function play(){reset();var t=200;steps.forEach(function(s){t+=s.d;var f=s.f;T.push(setTimeout(f,t))})}
- new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.55&&!on){on=true;play()}else if(e.intersectionRatio===0&&on){on=false;reset()}})},{threshold:[0,.55]}).observe(frame);
+ new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.55&&!on){on=true;play()}})},{threshold:[0,.55]}).observe(frame);
  reset();return play}
 function show(e){return function(){e.classList.add('in')}}
 function hide(e){return function(){e.classList.remove('in')}}
