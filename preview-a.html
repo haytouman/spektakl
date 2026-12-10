@@ -269,7 +269,7 @@ function render(p){P=p;var r=sw.getBoundingClientRect(),desk=innerWidth>=900,e=e
  svgs.forEach(function(s){s.style.transform='rotate('+(-rot)+'deg)'});
  mv.style.transform='translate('+(cx-w/2)+'px,'+(cy-h/2)+'px) rotate('+rot+'deg)';
  mv.style.background='rgba(232,232,230,'+(1-.08*e)+')';mv.style.boxShadow='0 8px 24px rgba(17,18,20,'+(.12*e)+')';
- var foot=document.getElementById('about')||document.querySelector('footer'),fr=foot?foot.getBoundingClientRect():null,atFoot=fr&&fr.top<innerHeight*.75&&p>.98;
+ var foot=document.querySelector('footer'),fr=foot?foot.getBoundingClientRect():null,atFoot=fr&&fr.top<innerHeight*.75&&p>.98;
  var show=p>0.001&&!atFoot;mv.style.opacity=show?1:0;mv.style.pointerEvents=show?'auto':'none';mv.setAttribute('aria-hidden',show?'false':'true');btns.forEach(function(b){b.tabIndex=show?0:-1});
  sw.style.visibility=p>0.001?'hidden':'visible';if(!show)tip.style.opacity=0}
 /* A: scroll-linked */
@@ -537,22 +537,18 @@ var fs=document.querySelectorAll('.cx .mdb-scr');function fit(){fs.forEach(funct
 </section>
 
 
-<section id="about" style="position:relative;z-index:3;border-top:1px solid #E8E8E6;background:#F7F7F5;color:#111214;padding:clamp(64px,8vw,104px) 20px">
-<div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:clamp(24px,4vw,48px)">
-<img src="img/outman.jpg?v=2" alt="Outman Haytoumi" width="160" height="160" loading="lazy" style="width:clamp(120px,14vw,160px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block">
-<div style="display:flex;flex-direction:column;gap:10px;max-width:640px">
-<span style="font-size:15px;color:#62656B">Behind Spektakl</span>
-<div style="font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.05">Outman Haytoumi</div>
-<div style="font-size:17px;font-weight:600">Chief Product &amp; Strategy</div>
-<p style="margin:4px 0 0;font-size:clamp(17px,1.8vw,20px);line-height:1.5;color:#3a3d42">15 years building business communication products. Now on yours: positioning, product marketing, UX—from strategy to screens your clients feel.</p>
-<a href="https://www.linkedin.com/in/outman-h-a38a131b/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:6px;font-size:16px;font-weight:600;color:#111214;text-decoration:none;border-bottom:1px solid #111214">LinkedIn →</a>
-</div>
-</div>
-</section>
+
 
 <footer style="position: relative; z-index: 4; border-top: 1px solid #E8E8E6; background: #F7F7F5; color: #111214; padding: clamp(80px, 10vw, 140px) 20px;">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px;">
 <div class="wpe" style="font-size: clamp(44px, 8vw, 120px); font-weight: 900; line-height: 0.95; letter-spacing: -0.04em;">Your business, as your clients should feel it.</div>
+<div id="about" style="display:flex;flex-wrap:wrap;align-items:center;gap:clamp(20px,3vw,32px);margin:clamp(8px,2vw,20px) 0 4px">
+<img src="img/outman.jpg?v=2" alt="Outman Haytoumi" width="120" height="120" loading="lazy" style="width:clamp(88px,9vw,120px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block">
+<div style="display:flex;flex-direction:column;gap:6px;max-width:620px;flex:1 1 280px">
+<div style="font-size:clamp(20px,2vw,24px);font-weight:800;letter-spacing:-.02em;line-height:1.1">Outman Haytoumi <span style="font-weight:500;color:#62656B;font-size:17px;letter-spacing:0">· Chief Product &amp; Strategy</span></div>
+<p class="tx" style="margin:0;font-size:clamp(17px,1.6vw,19px);line-height:1.45;color:#3a3d42">15 years building business communication products. Now on yours: positioning, product marketing, UX—from strategy to screens your clients feel. <a href="https://www.linkedin.com/in/outman-h-a38a131b/" target="_blank" rel="noopener" style="color:#111214;font-weight:600;text-decoration:none;border-bottom:1px solid #111214;white-space:nowrap">LinkedIn →</a></p>
+</div>
+</div>
 <a class="tx" href="https://calendly.com/outman-haytoumi/30min?hide_gdpr_banner=0&background_color=f7f7f5&text_color=111214&primary_color=111214" target="_blank" rel="noopener" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/outman-haytoumi/30min?hide_gdpr_banner=0&background_color=f7f7f5&text_color=111214&primary_color=111214'});return false}" style="animation-range: entry 30% cover 50%; align-self: flex-start; background: #111214; color: #F7F7F5; text-decoration: none; font-size: 18px; font-weight: 700; padding: 18px 32px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 999px;">Book a demo →</a>
 <div style="margin: 20px 0 0; align-self: flex-end; text-align: right; display: flex; flex-direction: column; gap: 4px;"><span class="slogan-f" style="font-family: 'Instrument Sans', Inter, system-ui, sans-serif; font-size: 18px; color: #111214;">To the point.</span><span style="font-size: 14px; color: #62656B;">Spektakl studio</span></div>
 </div>
