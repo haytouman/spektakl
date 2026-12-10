@@ -218,8 +218,8 @@ if(document.readyState==='complete')place();else addEventListener('load',place);
 </div>
 </section>
 <div id="aud" style="position:relative;z-index:3;border-top:1px solid #E8E8E6;background:#F7F7F5;padding:clamp(72px,10vw,128px) 20px;display:flex;flex-direction:column;align-items:center;gap:clamp(28px,3.5vw,40px);text-align:center">
-<div style="display:flex;flex-direction:column;gap:12px;align-items:center"><h2 class="wp" style="margin:0;font-size:clamp(40px,6vw,80px);line-height:.95;font-weight:900;letter-spacing:-.04em;color:#111214">Show me work for</h2><p class="tx" style="margin:0;font-size:clamp(18px,2vw,22px);line-height:1.45;color:#62656B">Pick one. The page adapts.</p></div>
-<div class="aud-sw" role="radiogroup" aria-label="Show me work for">
+<div style="display:flex;flex-direction:column;gap:12px;align-items:center"><h2 class="wp" style="margin:0;font-size:clamp(40px,6vw,80px);line-height:.95;font-weight:900;letter-spacing:-.04em;color:#111214">See work like yours</h2><p class="tx" style="margin:0;font-size:clamp(18px,2vw,22px);line-height:1.45;color:#62656B">Pick one. The page adapts.</p></div>
+<div class="aud-sw" role="radiogroup" aria-label="See work like yours">
 <button type="button" role="radio" data-aud="ent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Enterprise<span class="xw"> software</span></span></button>
 <button type="button" role="radio" data-aud="smb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v0a3 3 0 01-5.3 1.9A3 3 0 0112 12a3 3 0 01-2.7-1.1A3 3 0 014 9z"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg><span>Local business</span></button>
 </div>
@@ -236,7 +236,7 @@ body.aud-chose #aud .aud-sw::after{animation:none;opacity:0}
 body[data-aud="smb"] .aud-ent,body[data-aud="ent"] .aud-smb{display:none!important}
 @media (max-width:420px){.aud-sw button,#aud .aud-sw button{font-size:14px;padding:13px 13px;gap:6px}.aud-sw svg{width:17px;height:17px}}@media (max-width:359px){.aud-sw .xw{display:none}}
 </style>
-<div class="aud-sw aud-mv" role="radiogroup" aria-label="Show me work for" aria-hidden="true">
+<div class="aud-sw aud-mv" role="radiogroup" aria-label="See work like yours" aria-hidden="true">
 <button type="button" role="radio" data-aud="ent" aria-label="Enterprise software" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="lb">Enterprise<span class="xw"> software</span></span></button>
 <button type="button" role="radio" data-aud="smb" aria-label="Local business" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v0a3 3 0 01-5.3 1.9A3 3 0 0112 12a3 3 0 01-2.7-1.1A3 3 0 014 9z"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg><span class="lb">Local business</span></button>
 </div>
