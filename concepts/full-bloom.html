@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111214">
+<title>Full Bloom Café</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800;900&display=swap">
+<style>
+:root{--ink:#111214;--paper:#F7F7F5;--muted:#62656B;--pine:#1F4D3A;--sage:#9FD0B4}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;background:var(--ink)}
+body{margin:0 auto;max-width:480px;background:var(--ink);color:#fff;font:500 14px/1.4 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+/* one theme = one full-screen story; photos swipe left/right */
+.st{position:relative;height:100svh;min-height:560px;scroll-snap-align:start;overflow:hidden;background:#000}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;scroll-snap-stop:always}
+.st::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:55%;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:none}
+.cap{position:absolute;z-index:2;left:24px;right:24px;bottom:calc(100px + env(safe-area-inset-bottom));pointer-events:none;opacity:0;transform:translateY(12px);transition:opacity .5s ease .3s,transform .6s cubic-bezier(.2,.7,.2,1) .3s}
+.st.in .cap{opacity:1;transform:none}
+.cap h2{margin:0;font-weight:800;font-size:38px;line-height:1;letter-spacing:-.045em}
+.cap p{margin:10px 0 0;font-size:14px;color:rgba(255,255,255,.75)}
+.a{color:var(--sage)}
+.brand{position:fixed;z-index:10;left:max(24px,calc(50% - 216px));top:max(22px,env(safe-area-inset-top));font-weight:800;font-size:15px;letter-spacing:-.02em;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.st::before{content:"";position:absolute;z-index:1;inset:0 0 auto 0;height:120px;background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,0));pointer-events:none}
+.nav{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;border:0;padding:0;background:none;color:#fff;opacity:.7;cursor:pointer;filter:drop-shadow(0 1px 6px rgba(0,0,0,.45));transition:opacity .3s;-webkit-tap-highlight-color:transparent}
+.nav:hover{opacity:1}
+.nav[hidden]{display:grid;opacity:0;pointer-events:none}
+.prev{left:6px}.next{right:6px}
+.dock{position:fixed;z-index:10;left:50%;width:min(448px,calc(100% - 32px));transform:translate(-50%,140%);bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:8px;animation:dock .9s cubic-bezier(.2,.8,.2,1) 1.2s forwards}
+@keyframes dock{to{transform:translate(-50%,0)}}
+.book{flex:1;display:flex;flex-direction:column;justify-content:center;height:56px;padding:0 22px;border-radius:999px;background:var(--paper);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.book b{font-weight:800;font-size:15px;letter-spacing:-.01em}
+.book small{font-size:12px;color:var(--muted)}
+.call{flex:0 0 56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--pine);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.book:active,.call:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.dock{transform:translate(-50%,0)}}
+</style>
+</head>
+<body>
+
+<section class="st hero" aria-label="Coffee">
+<div class="track"><img src="https://fullbloomcafe.fr/__l5e/assets-v1/45be7f1d-d1f2-4582-87a1-af95681751e5/hero.jpg" alt="Coffee 1" decoding="async"><img src="https://fullbloomcafe.fr/__l5e/assets-v1/ac9c0cbd-9c6c-4115-83db-8d845f35da86/u1.jpg" alt="Coffee 2" loading="lazy" decoding="async"><img src="https://fullbloomcafe.fr/__l5e/assets-v1/22ac0aa7-5f24-4c55-845d-eb7c33514645/m1.jpg" alt="Coffee 3" loading="lazy" decoding="async"></div>
+<div class="cap"><h2>More than<br>just a coffee<span class="a">.</span></h2><p>Specialty coffee · European roasters</p></div>
+<button class="nav prev" aria-label="Photo précédente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nav next" aria-label="Photo suivante"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</section>
+<section class="st" aria-label="Dogs">
+<div class="track"><img src="https://fullbloomcafe.fr/__l5e/assets-v1/c47b2552-fce9-4b57-a6eb-14e637453676/u2.jpg" alt="Dogs 1" loading="lazy" decoding="async"><img src="https://fullbloomcafe.fr/__l5e/assets-v1/659c05b2-b8d9-4b66-9760-c5a9a9778c06/m4.jpg" alt="Dogs 2" loading="lazy" decoding="async"></div>
+<div class="cap"><h2>Bring your<br>best friend<span class="a">.</span></h2><p>Dog-friendly · pup cups · concept store</p></div>
+<button class="nav prev" aria-label="Photo précédente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nav next" aria-label="Photo suivante"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</section>
+<section class="st" aria-label="Community">
+<div class="track"><img src="https://fullbloomcafe.fr/__l5e/assets-v1/6cdd1206-90b6-4140-9b96-069c4b3dbd44/m2.jpg" alt="Community 1" loading="lazy" decoding="async"><img src="https://fullbloomcafe.fr/__l5e/assets-v1/d809369f-3f23-489a-a861-02141e04bccd/u3.jpg" alt="Community 2" loading="lazy" decoding="async"></div>
+<div class="cap"><h2>Nice’s<br>living room<span class="a">.</span></h2><p>14 rue Emmanuel Philibert · open daily</p></div>
+<button class="nav prev" aria-label="Photo précédente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nav next" aria-label="Photo suivante"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</section>
+<section class="st" aria-label="Menu">
+<div class="track"><img src="https://fullbloomcafe.fr/__l5e/assets-v1/a3d555e6-bfb2-4c25-af32-916e807737ea/m3.jpg" alt="Menu 1" loading="lazy" decoding="async"></div>
+<div class="cap"><h2>A taste<br>of the menu<span class="a">.</span></h2><p>Espresso 2.5€ · cappuccino 4.8€ · matcha 6€</p></div>
+
+</section>
+<a class="brand" href="#">Full Bloom Café</a>
+<nav class="dock" aria-label="Réserver ou appeler">
+<a class="book" href="https://canva.link/r3a6qqe284jmp4t" target="_blank" rel="noopener"><b>See the menu</b><small>Open daily · Nice</small></a>
+<a class="call" href="https://ig.me/m/full_bloom_cafe" target="_blank" rel="noopener" aria-label="Message Full Bloom Café"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></a>
+</nav>
+<script>
+(function(){
+var emb=window.top!==window;
+if(emb){document.documentElement.style.scrollSnapType='none';addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();parent.scrollBy(0,e.deltaY)},{passive:false});var ty=null,tx=0;addEventListener('touchstart',function(e){ty=e.touches[0].clientY;tx=e.touches[0].clientX},{passive:true});addEventListener('touchmove',function(e){if(ty===null)return;var y=e.touches[0].clientY,x=e.touches[0].clientX;if(Math.abs(x-tx)>Math.abs(y-ty))return;e.preventDefault();parent.scrollBy(0,ty-y);ty=y;tx=x},{passive:false});addEventListener('touchend',function(){ty=null});}
+var stories=[];
+document.querySelectorAll('.st').forEach(function(s,k){
+ var t=s.querySelector('.track'),n=t.querySelectorAll('img').length,pv=s.querySelector('.prev'),nx=s.querySelector('.next'),timer=null,touched=false;
+ function idx(){return Math.round(t.scrollLeft/t.clientWidth)}
+ function paint(){var i=idx();if(pv)pv.hidden=i<=0;if(nx)nx.hidden=i>=n-1}
+ function go(d){var i=Math.max(0,Math.min(n-1,idx()+d));t.scrollTo({left:i*t.clientWidth,behavior:'smooth'})}
+ function stop(){if(timer){clearInterval(timer);timer=null}}
+ function play(){if(touched||timer)return;timer=setInterval(function(){if(idx()>=n-1){stop();return}go(1)},2800)}
+ t.addEventListener('scroll',paint,{passive:true});paint();
+ if(pv)pv.onclick=function(){touched=true;stop();go(-1)};
+ if(nx)nx.onclick=function(){touched=true;stop();go(1)};
+ t.addEventListener('pointerdown',function(){touched=true;stop()});t.addEventListener('touchstart',function(){touched=true;stop()},{passive:true});
+ stories.push({el:s,play:play,stop:stop});
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var st=stories.filter(function(x){return x.el===e.target})[0];if(e.intersectionRatio>=.6){st.play();e.target.classList.add('in')}else st.stop();});},{threshold:[0,.6]});
+stories.forEach(function(x){io.observe(x.el)});
+})();
+</script>
+</body>
+</html>
