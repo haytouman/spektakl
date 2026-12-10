@@ -217,7 +217,24 @@ if(document.readyState==='complete')place();else addEventListener('load',place);
 </section>
 
 
-<section id="teams" style="position: relative; z-index: 1; border-top: 0; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px);">
+<section id="concept-up" class="cx" style="--run:325vh;--sp:300vh;position: relative; z-index: 3; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px); --acc:#1F4D3A;">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
+<h2 class="wp" style="margin: 0; font-size: clamp(44px, 7vw, 96px); line-height: 0.95; font-weight: 900; letter-spacing: -0.04em;">Premium, online too</h2>
+<p class="tx intro" style="margin: 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.45; color: #111214;">Ultimate Provence, a boutique hotel &amp; spa.</p>
+</div>
+<div class="mdb-run"><div class="mdb">
+<figure><div class="dev-ph"><div class="mdb-scr"><img src="img/up-before.jpg?v=1" alt="Ultimate Provence, current homepage on mobile" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></figure>
+<figure><div class="dev-ph"><div class="mdb-scr"><iframe src="concepts/ultimate-provence.html?v=12" title="Ultimate Provence, redesigned mobile homepage" loading="lazy"></iframe></div></div></figure>
+</div></div>
+<div class="pf-facts" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px 56px; font-size: 17px; margin-top: 24px; color: #62656B;">
+<span class="fx" style="animation-range: entry 20% cover 40%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Feel the place</b>vines, rooftop, spa before a single word</span>
+<span class="fx" style="animation-range: entry 35% cover 46%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Photos, not words</b>32 shots, swiped like stories</span>
+<span class="fx" style="animation-range: entry 50% cover 52%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">1 tap</b>to book or call, always in reach</span>
+</div>
+</div>
+</section>
+<section id="teams" style="position: relative; z-index: 1; border-top: 1px solid #E8E8E6; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px);">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
@@ -383,7 +400,7 @@ window.__zm2=f;
 </div>
 <div class="mdb-run"><div class="mdb">
 <figure><div class="dev-ph"><div class="mdb-scr"><img src="img/mdb-before-rt.jpg" alt="Maison de Bacon, current Roof Top page on mobile" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></figure>
-<figure><div class="dev-ph"><div class="mdb-scr"><iframe src="concepts/maison-de-bacon.html?v=9" title="Maison de Bacon, mobile homepage concept" loading="lazy"></iframe></div></div></figure>
+<figure><div class="dev-ph"><div class="mdb-scr"><iframe src="concepts/maison-de-bacon.html?v=10" title="Maison de Bacon, redesigned mobile homepage" loading="lazy"></iframe></div></div></figure>
 </div></div>
 <div class="pf-facts" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px 56px; font-size: 17px; margin-top: 24px; color: #62656B;">
 <span class="fx" style="animation-range: entry 20% cover 40%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Feel the place</b>the sea and the evening before a single word</span>
@@ -414,22 +431,7 @@ addEventListener('scroll',function(){requestAnimationFrame(sync)},{passive:true}
 var fs=document.querySelectorAll('.cx .mdb-scr');function fit(){fs.forEach(function(s){var f=s.querySelector('iframe');if(f)f.style.transform='scale('+(s.clientWidth/390)+')'})}fit();addEventListener('resize',fit);});
 </script>
 </section>
-<section id="concept-up" class="cx" style="--run:325vh;--sp:300vh;position: relative; z-index: 3; background: #F7F7F5; color: #111214; padding: 0 20px clamp(64px, 8vw, 104px); --acc:#1F4D3A;">
-<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
-<p class="tx intro" style="margin: 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.45; color: #111214;">Ultimate Provence, a boutique hotel &amp; spa.</p>
-</div>
-<div class="mdb-run"><div class="mdb">
-<figure><div class="dev-ph"><div class="mdb-scr"><img src="img/up-before.jpg?v=1" alt="Ultimate Provence, current homepage on mobile" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></figure>
-<figure><div class="dev-ph"><div class="mdb-scr"><iframe src="concepts/ultimate-provence.html?v=11" title="Ultimate Provence, mobile homepage concept" loading="lazy"></iframe></div></div></figure>
-</div></div>
-<div class="pf-facts" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px 56px; font-size: 17px; margin-top: 24px; color: #62656B;">
-<span class="fx" style="animation-range: entry 20% cover 40%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Feel the place</b>vines, rooftop, spa before a single word</span>
-<span class="fx" style="animation-range: entry 35% cover 46%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Photos, not words</b>46 shots, swiped like stories</span>
-<span class="fx" style="animation-range: entry 50% cover 52%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">1 tap</b>to book or call, always in reach</span>
-</div>
-</div>
-</section>
+
 <section id="concept-labo" class="cx" style="--run:325vh;--sp:300vh;position: relative; z-index: 3; background: #F7F7F5; color: #111214; padding: 0 20px clamp(64px, 8vw, 104px); --acc:#1F4D3A;">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
@@ -437,7 +439,7 @@ var fs=document.querySelectorAll('.cx .mdb-scr');function fit(){fs.forEach(funct
 </div>
 <div class="mdb-run"><div class="mdb">
 <figure><div class="dev-ph"><div class="mdb-scr"><img src="img/labo-before.jpg?v=1" alt="Le Labo, current homepage on mobile" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></figure>
-<figure><div class="dev-ph"><div class="mdb-scr"><iframe src="concepts/le-labo.html?v=1" title="Le Labo, mobile homepage concept" loading="lazy"></iframe></div></div></figure>
+<figure><div class="dev-ph"><div class="mdb-scr"><iframe src="concepts/le-labo.html?v=2" title="Le Labo, redesigned mobile homepage" loading="lazy"></iframe></div></div></figure>
 </div></div>
 <div class="pf-facts" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px 56px; font-size: 17px; margin-top: 24px; color: #62656B;">
 <span class="fx" style="animation-range: entry 20% cover 40%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Feel the place</b>the light, the people, the table before a single word</span>
