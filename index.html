@@ -383,7 +383,7 @@ window.__zm2=f;
 </div>
 <div class="mdb-run"><div class="mdb">
 <figure><div class="dev-ph"><div class="mdb-scr"><img src="img/mdb-before-rt.jpg" alt="Maison de Bacon, current Roof Top page on mobile" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></figure>
-<figure><div class="dev-ph"><div class="mdb-scr"><iframe src="concepts/maison-de-bacon.html?v=7" title="Maison de Bacon, mobile homepage concept" loading="lazy"></iframe></div></div></figure>
+<figure><div class="dev-ph"><div class="mdb-scr"><iframe src="concepts/maison-de-bacon.html?v=8" title="Maison de Bacon, mobile homepage concept" loading="lazy"></iframe></div></div></figure>
 </div></div>
 <div class="pf-facts" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px 56px; font-size: 17px; margin-top: 24px; color: #62656B;">
 <span class="fx" style="animation-range: entry 20% cover 40%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Feel the place</b>the sea and the evening before a single word</span>
@@ -395,6 +395,7 @@ window.__zm2=f;
 #concept h2.wp::after{content:".";color:var(--acc)}
 #concept .mdb-run{position:relative}
 @media (min-width:900px){#concept .mdb-run{height:calc(100vh + 260vh)}#concept .mdb{position:sticky;top:max(24px,calc(50vh - 330px))}}
+@media (max-width:899px){#concept .mdb::after{content:"";flex-basis:100%;height:240vh}#concept .mdb figure:nth-child(2){position:sticky;top:max(12px,calc(50vh - min(300px,76vw)*1.083 - 14px))}}
 #concept .mdb{display:flex;justify-content:center;gap:clamp(24px,6vw,96px);flex-wrap:wrap}
 #concept .mdb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px;width:min(300px,76vw)}
 #concept .mdb .dev-ph{width:100%;box-sizing:border-box}
@@ -405,9 +406,10 @@ window.__zm2=f;
 <script>
 (function(){var run=document.querySelector('#concept .mdb-run'),f=document.querySelector('#concept iframe[src*="maison-de-bacon"]');if(!run||!f)return;
 var mq=matchMedia('(min-width:900px)'),last=-1;
-function sync(){if(!mq.matches)return;var d;try{d=f.contentDocument&&f.contentDocument.scrollingElement}catch(e){return}if(!d)return;
-var r=run.getBoundingClientRect(),span=r.height-innerHeight;if(span<=0)return;
-var p=Math.min(.999,Math.max(0,-r.top/span/0.92)),n=Math.round(d.scrollHeight/d.clientHeight),i=Math.floor(p*n),t=i*d.clientHeight;if(t!==last){last=t;f.contentWindow.scrollTo({top:t,behavior:'smooth'});}}
+function sync(){var d;try{d=f.contentDocument&&f.contentDocument.scrollingElement}catch(e){return}if(!d)return;var p;
+if(mq.matches){var r=run.getBoundingClientRect(),span=r.height-innerHeight;if(span<=0)return;p=-r.top/span/0.92;}
+else{var m=run.querySelector('.mdb'),fig=f.closest('figure'),mr=m.getBoundingClientRect(),tp=parseFloat(getComputedStyle(fig).top)||0,pv=fig.previousElementSibling,ft=pv?pv.offsetTop+pv.offsetHeight+(parseFloat(getComputedStyle(m).rowGap)||0):0,st=ft-tp,en=m.offsetHeight-fig.offsetHeight-tp;if(en<=st)return;p=(-mr.top-st)/(en-st)/0.92;}
+p=Math.min(.999,Math.max(0,p)),n=Math.round(d.scrollHeight/d.clientHeight),i=Math.floor(p*n),t=i*d.clientHeight;if(t!==last){last=t;f.contentWindow.scrollTo({top:t,behavior:'smooth'});}}
 addEventListener('scroll',function(){requestAnimationFrame(sync)},{passive:true});f.addEventListener('load',sync);})();
 (function(){var fs=document.querySelectorAll('#concept .mdb-scr');function fit(){fs.forEach(function(s){var f=s.querySelector('iframe');f.style.transform='scale('+(s.clientWidth/390)+')'})}fit();addEventListener('resize',fit)})();
 </script>
