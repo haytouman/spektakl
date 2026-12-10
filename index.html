@@ -395,7 +395,7 @@ window.__zm2=f;
 .cx h2.wp::after{content:".";color:var(--acc)}
 .cx .mdb-run{position:relative}
 @media (min-width:900px){.cx .mdb-run{height:calc(100vh + var(--run))}.cx .mdb{position:sticky;top:max(24px,calc(50vh - 330px))}}
-@media (max-width:899px){.cx .mdb::after{content:"";flex-basis:100%;height:var(--sp)}.cx .mdb figure:nth-child(2){position:sticky;top:max(12px,calc(50vh - min(300px,76vw)*1.083 - 14px))}}
+@media (max-width:899px){.cx .mdb{--fw:min(340px,calc(100vw - 40px),calc((100svh - 60px)*9/19.5 + 18px))}.cx .mdb figure{width:var(--fw)!important}.cx .mdb::after{content:"";flex-basis:100%;height:var(--sp)}.cx .mdb figure:nth-child(2){position:sticky;top:max(12px,calc(50vh - var(--fw)*1.083 - 14px))}}
 .cx .mdb{display:flex;justify-content:center;gap:clamp(24px,6vw,96px);flex-wrap:wrap}
 .cx .mdb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px;width:min(300px,76vw)}
 .cx .mdb .dev-ph{width:100%;box-sizing:border-box}
