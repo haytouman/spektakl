@@ -215,9 +215,28 @@ if(document.readyState==='complete')place();else addEventListener('load',place);
 </script>
 </div>
 </section>
+<div id="aud" style="background:#F7F7F5;padding:8px 20px clamp(48px,6vw,80px);display:flex;flex-direction:column;align-items:center;gap:14px">
+<span style="font-size:15px;color:#62656B">Show me work for</span>
+<div class="aud-sw" role="radiogroup" aria-label="Show me work for">
+<button type="button" role="radio" data-aud="ent">Enterprise software</button>
+<button type="button" role="radio" data-aud="smb">Local business</button>
+</div>
+</div>
+<style>
+.aud-sw{display:inline-flex;padding:4px;border-radius:999px;background:#E8E8E6}
+.aud-sw button{border:0;background:transparent;color:#111214;font:600 16px/1 Inter,system-ui,sans-serif;padding:14px 22px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s;-webkit-tap-highlight-color:transparent}
+.aud-sw button[aria-checked="true"]{background:#111214;color:#F7F7F5}
+body[data-aud="smb"] .aud-ent,body[data-aud="ent"] .aud-smb{display:none!important}
+@media (max-width:420px){.aud-sw button{font-size:15px;padding:13px 16px}}
+</style>
+<script>
+(function(){var KEY='spk-aud';function set(v,save){document.body.setAttribute('data-aud',v);document.querySelectorAll('.aud-sw button').forEach(function(b){b.setAttribute('aria-checked',b.getAttribute('data-aud')===v?'true':'false')});if(save){try{localStorage.setItem(KEY,v)}catch(e){}}requestAnimationFrame(function(){dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'))})}
+var q=new URLSearchParams(location.search).get('for'),init=q==='enterprise'?'ent':q==='local'?'smb':null;if(!init){try{init=localStorage.getItem(KEY)}catch(e){}}set(init==='ent'?'ent':'smb',false);
+document.querySelectorAll('.aud-sw button').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-aud'),true)})});})();
+</script>
 
 
-<section id="concept-up" class="cx" style="--run:325vh;--sp:300vh;position: relative; z-index: 3; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px); --acc:#1F4D3A;">
+<section id="concept-up" class="aud-smb cx" style="--run:325vh;--sp:300vh;position: relative; z-index: 3; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px); --acc:#1F4D3A;">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
 <h2 class="wp" style="margin: 0; font-size: clamp(44px, 7vw, 96px); line-height: 0.95; font-weight: 900; letter-spacing: -0.04em;">Premium, online too</h2>
@@ -234,7 +253,7 @@ if(document.readyState==='complete')place();else addEventListener('load',place);
 </div>
 </div>
 </section>
-<section id="teams" style="position: relative; z-index: 1; border-top: 1px solid #E8E8E6; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px);">
+<section id="teams" class="aud-ent" style="position: relative; z-index: 1; border-top: 1px solid #E8E8E6; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px);">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
@@ -268,7 +287,7 @@ if(document.readyState==='complete')place();else addEventListener('load',place);
 </div>
 </section>
 
-<section id="facelift" style="position: relative; z-index: 2; border-top: 1px solid #E8E8E6; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px);">
+<section id="facelift" class="aud-ent" style="position: relative; z-index: 2; border-top: 1px solid #E8E8E6; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px);">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
@@ -358,7 +377,7 @@ window.__zm2=f;
 </div>
 </section>
 
-<section id="groupchat" style="position: relative; z-index: 3; border-top: 1px solid #E8E8E6; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px);">
+<section id="groupchat" class="aud-ent" style="position: relative; z-index: 3; border-top: 1px solid #E8E8E6; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px);">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
@@ -392,7 +411,7 @@ window.__zm2=f;
 </div>
 </div>
 </section>
-<section id="concept" class="cx" style="--run:260vh;--sp:240vh;position: relative; z-index: 3; border-top: 1px solid #E8E8E6; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px); --acc:#1F4D3A;">
+<section id="concept" class="aud-smb cx" style="--run:260vh;--sp:240vh;position: relative; z-index: 3; border-top: 1px solid #E8E8E6; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px); --acc:#1F4D3A;">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
 <h2 class="wp" style="margin: 0; font-size: clamp(44px, 7vw, 96px); line-height: 0.95; font-weight: 900; letter-spacing: -0.04em;">Any industry</h2>
@@ -435,7 +454,7 @@ var fs=document.querySelectorAll('.cx .mdb-scr');function fit(){fs.forEach(funct
 </script>
 </section>
 
-<section id="concept-labo" class="cx" style="--run:325vh;--sp:300vh;position: relative; z-index: 3; background: #F7F7F5; color: #111214; padding: 0 20px clamp(64px, 8vw, 104px); --acc:#1F4D3A;">
+<section id="concept-labo" class="aud-smb cx" style="--run:325vh;--sp:300vh;position: relative; z-index: 3; background: #F7F7F5; color: #111214; padding: 0 20px clamp(64px, 8vw, 104px); --acc:#1F4D3A;">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
 <p class="tx intro" style="margin: 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.45; color: #111214;">Le Labo, a coworking space in Nice.</p>
@@ -451,7 +470,7 @@ var fs=document.querySelectorAll('.cx .mdb-scr');function fit(){fs.forEach(funct
 </div>
 </div>
 </section>
-<section id="concept-fb" class="cx" style="--run:260vh;--sp:240vh;position: relative; z-index: 3; background: #F7F7F5; color: #111214; padding: 0 20px clamp(64px, 8vw, 104px); --acc:#1F4D3A;">
+<section id="concept-fb" class="aud-smb cx" style="--run:260vh;--sp:240vh;position: relative; z-index: 3; background: #F7F7F5; color: #111214; padding: 0 20px clamp(64px, 8vw, 104px); --acc:#1F4D3A;">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
 <p class="tx intro" style="margin: 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.45; color: #111214;">Full Bloom Café, a specialty coffee shop in Nice.</p>
