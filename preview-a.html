@@ -237,14 +237,14 @@ body[data-aud="smb"] .aud-ent,body[data-aud="ent"] .aud-smb{display:none!importa
 </div>
 <div class="aud-tip" aria-hidden="true"></div>
 <style>
-.aud-mv{position:fixed;left:0;top:0;z-index:60;margin:0;opacity:0;pointer-events:none;will-change:transform;transform-origin:50% 50%}
+.aud-mv{position:fixed;left:0;top:0;z-index:60;margin:0;opacity:0;transition:opacity .3s;pointer-events:none;will-change:transform;transform-origin:50% 50%}
 .aud-mv .lb{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:middle}
 .aud-mv svg{flex:none;will-change:transform}
 .aud-tip{position:fixed;z-index:61;left:0;top:0;background:#111214;color:#F7F7F5;font:500 13px/1 Inter,system-ui,sans-serif;padding:8px 11px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
 </style>
 <script>
 (function(){var MODE='a';var q0=new URLSearchParams(location.search).get('sw');if(q0==='a'||q0==='b')MODE=q0;
-var KEY='spk-aud',aud=document.getElementById('aud'),sw=aud.querySelector('.aud-sw'),mv=document.querySelector('.aud-mv'),tip=document.querySelector('.aud-tip'),foot=document.querySelector('footer');
+var KEY='spk-aud',aud=document.getElementById('aud'),sw=aud.querySelector('.aud-sw'),mv=document.querySelector('.aud-mv'),tip=document.querySelector('.aud-tip');
 var btns=[].slice.call(mv.querySelectorAll('button')),lbs=[].slice.call(mv.querySelectorAll('.lb')),svgs=[].slice.call(mv.querySelectorAll('svg'));
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function first(v){return document.getElementById(v==='ent'?'teams':'concept-up')}
@@ -269,7 +269,7 @@ function render(p){P=p;var r=sw.getBoundingClientRect(),desk=innerWidth>=900,e=e
  svgs.forEach(function(s){s.style.transform='rotate('+(-rot)+'deg)'});
  mv.style.transform='translate('+(cx-w/2)+'px,'+(cy-h/2)+'px) rotate('+rot+'deg)';
  mv.style.background='rgba(232,232,230,'+(1-.08*e)+')';mv.style.boxShadow='0 8px 24px rgba(17,18,20,'+(.12*e)+')';
- var fr=foot?foot.getBoundingClientRect():null,atFoot=fr&&fr.top<innerHeight*.6&&p>.98;
+ var foot=document.getElementById('about')||document.querySelector('footer'),fr=foot?foot.getBoundingClientRect():null,atFoot=fr&&fr.top<innerHeight*.75&&p>.98;
  var show=p>0.001&&!atFoot;mv.style.opacity=show?1:0;mv.style.pointerEvents=show?'auto':'none';mv.setAttribute('aria-hidden',show?'false':'true');btns.forEach(function(b){b.tabIndex=show?0:-1});
  sw.style.visibility=p>0.001?'hidden':'visible';if(!show)tip.style.opacity=0}
 /* A: scroll-linked */
