@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#111214">
 <title>Ultimate Provence — concept mobile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800;900&display=swap">
 <style>
 :root{--ink:#111214;--paper:#F7F7F5;--muted:#62656B;--pine:#1F4D3A;--sage:#9FD0B4}
 *{box-sizing:border-box}
@@ -19,16 +19,18 @@ a{color:inherit;text-decoration:none}
 .track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar{display:none}
 .track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;scroll-snap-stop:always}
-.top{position:absolute;z-index:2;left:0;right:0;top:0;padding:max(14px,env(safe-area-inset-top)) 14px 40px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0));pointer-events:none}
-.bars{display:flex;gap:4px}
-.bars i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden;position:relative}
-.bars i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .35s}
-.bars i.on::after{transform:scaleX(1)}
-.lab{margin-top:12px;font-weight:800;font-size:15px;letter-spacing:-.02em;text-shadow:0 1px 10px rgba(0,0,0,.35)}
-.nav{position:absolute;z-index:1;top:15%;bottom:22%;width:30%;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.prev{left:0}.next{right:0}
-.hint{position:absolute;z-index:2;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));font-size:12px;color:rgba(255,255,255,.8);animation:hint 1.6s ease-in-out 2.2s 3 both}
-@keyframes hint{0%,100%{transform:none;opacity:.9}50%{transform:translateX(-8px);opacity:1}}
+.st::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:55%;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:none}
+.cap{position:absolute;z-index:2;left:24px;right:24px;bottom:calc(100px + env(safe-area-inset-bottom));pointer-events:none;opacity:0;transform:translateY(12px);transition:opacity .5s ease .3s,transform .6s cubic-bezier(.2,.7,.2,1) .3s}
+.st.in .cap{opacity:1;transform:none}
+.cap h2{margin:0;font-weight:800;font-size:38px;line-height:1;letter-spacing:-.045em}
+.cap p{margin:10px 0 0;font-size:14px;color:rgba(255,255,255,.75)}
+.a{color:var(--sage)}
+.brand{position:absolute;z-index:3;left:24px;top:max(22px,env(safe-area-inset-top));font-weight:800;font-size:15px;letter-spacing:-.02em;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.st::before{content:"";position:absolute;z-index:1;inset:0 0 auto 0;height:120px;background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,0));pointer-events:none}
+.nav{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;border:0;padding:0;background:none;color:#fff;opacity:.7;cursor:pointer;filter:drop-shadow(0 1px 6px rgba(0,0,0,.45));transition:opacity .3s;-webkit-tap-highlight-color:transparent}
+.nav:hover{opacity:1}
+.nav[hidden]{display:grid;opacity:0;pointer-events:none}
+.prev{left:6px}.next{right:6px}
 .dock{position:fixed;z-index:10;left:50%;width:min(448px,calc(100% - 32px));transform:translate(-50%,140%);bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:8px;animation:dock .9s cubic-bezier(.2,.8,.2,1) 1.2s forwards}
 @keyframes dock{to{transform:translate(-50%,0)}}
 .book{flex:1;display:flex;flex-direction:column;justify-content:center;height:56px;padding:0 22px;border-radius:999px;background:var(--paper);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -42,39 +44,40 @@ a{color:inherit;text-decoration:none}
 <body>
 
 <section class="st hero" aria-label="La vie ici">
+<a class="brand" href="#">Ultimate Provence</a>
 <div class="track"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/06/16-ULTIMATE-Provence-lifestyle-image-from-shoot-by-YesMore-Drinks-Marketing-Agency-tom@yesmorecreative.com_-scaled.jpg" alt="La vie ici 1" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/06/17-ULTIMATE-Provence-lifestyle-image-from-shoot-by-YesMore-Drinks-Marketing-Agency-tom@yesmorecreative.com_-scaled.jpg" alt="La vie ici 2" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/07/15-ULT1-scaled.jpg" alt="La vie ici 3" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/07/13-ULT1-scaled.jpg" alt="La vie ici 4" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/07/48-ULT1-scaled.jpg" alt="La vie ici 5" loading="lazy" decoding="async"></div>
-<div class="top"><div class="bars"><i></i><i></i><i></i><i></i><i></i></div><div class="lab">Ultimate Provence · La vie ici</div></div>
-<button class="nav prev" aria-label="Photo précédente"></button><button class="nav next" aria-label="Photo suivante"></button>
+<div class="cap"><h2>Vivre la Provence,<br>vibrante<span class="a">.</span></h2><p>Élégance et audace · Plaine des Maures</p></div>
+<button class="nav prev" aria-label="Photo précédente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nav next" aria-label="Photo suivante"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </section>
 <section class="st" aria-label="Le domaine">
 <div class="track"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/07/Vue-globale-piscine-scaled.jpg" alt="Le domaine 1" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/03/vignes-ultimate-provence-var.webp" alt="Le domaine 2" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/07/ULTIMATEPROVENCE-TOMSIENNA-174-scaled.jpg" alt="Le domaine 3" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/07/ULTIMATEPROVENCE-TOMSIENNA-162-scaled.jpg" alt="Le domaine 4" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/03/ALLEE-VIGNES-scaled.jpg" alt="Le domaine 5" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/07/IMG_2055-scaled.jpg" alt="Le domaine 6" loading="lazy" decoding="async"></div>
-<div class="top"><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lab">Le domaine</div></div>
-<button class="nav prev" aria-label="Photo précédente"></button><button class="nav next" aria-label="Photo suivante"></button>
+<div class="cap"><h2>Des vignes<br>à perte de vue<span class="a">.</span></h2><p>46 hectares bio · réserve naturelle des Maures</p></div>
+<button class="nav prev" aria-label="Photo précédente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nav next" aria-label="Photo suivante"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </section>
 <section class="st" aria-label="Humbert & Poyet">
 <div class="track"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/03/ULTIMATE-PROVENCE-PHOTOS-HUMBERT-ET-POYET-%C2%A9Francis-Amiand-4-scaled.jpg" alt="Humbert & Poyet 1" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/03/ULTIMATE-PROVENCE-PHOTOS-HUMBERT-ET-POYET-%C2%A9Francis-Amiand-21-scaled.jpg" alt="Humbert & Poyet 2" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2026/08/UP-47.jpg" alt="Humbert & Poyet 3" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2023/10/salle-des-cuves-ultimate-provence.webp" alt="Humbert & Poyet 4" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/03/ULTIMATE-PROVENCE-PHOTOS-HUMBERT-ET-POYET-%C2%A9Francis-Amiand-34-scaled.jpg" alt="Humbert & Poyet 5" loading="lazy" decoding="async"></div>
-<div class="top"><div class="bars"><i></i><i></i><i></i><i></i><i></i></div><div class="lab">Humbert & Poyet</div></div>
-<button class="nav prev" aria-label="Photo précédente"></button><button class="nav next" aria-label="Photo suivante"></button>
+<div class="cap"><h2>Une architecture<br>qui ose<span class="a">.</span></h2><p>Signée Humbert &amp; Poyet</p></div>
+<button class="nav prev" aria-label="Photo précédente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nav next" aria-label="Photo suivante"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </section>
 <section class="st" aria-label="Les chambres">
 <div class="track"><img src="https://www.ultimateprovence.com/wp-content/uploads/2023/10/superieur-chambre-avec-vue.webp" alt="Les chambres 1" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2023/10/chambre-superieur-terrasse-var.webp" alt="Les chambres 2" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2023/10/salle-de-bain-design.webp" alt="Les chambres 3" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/03/%C2%A9ANTHONY-LANNERETONNE-5-scaled.jpg" alt="Les chambres 4" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2022/07/DSC_3084-HDR.jpg" alt="Les chambres 5" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/02/studio-chambre-contemporaine-var.webp" alt="Les chambres 6" loading="lazy" decoding="async"></div>
-<div class="top"><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lab">Les chambres</div></div>
-<button class="nav prev" aria-label="Photo précédente"></button><button class="nav next" aria-label="Photo suivante"></button>
+<div class="cap"><h2>S’éveiller<br>dans les vignes<span class="a">.</span></h2><p>Chambres &amp; suites</p></div>
+<button class="nav prev" aria-label="Photo précédente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nav next" aria-label="Photo suivante"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </section>
 <section class="st" aria-label="La table">
 <div class="track"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/03/image00175-scaled.jpeg" alt="La table 1" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/03/image00174-scaled.jpeg" alt="La table 2" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/03/%C2%A9Lea-Gill-RESTAURANT-TERRASSE.jpg" alt="La table 3" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/03/UP_copyright-HFABRE-015.jpg" alt="La table 4" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/03/065A8647-scaled.jpg" alt="La table 5" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/07/0324-Q-bouteille-up-%C2%A9LeaGil.33-scaled.jpg" alt="La table 6" loading="lazy" decoding="async"></div>
-<div class="top"><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lab">La table</div></div>
-<button class="nav prev" aria-label="Photo précédente"></button><button class="nav next" aria-label="Photo suivante"></button>
+<div class="cap"><h2>La Provence,<br>avec l’accent<span class="a">.</span></h2><p>Cuisine de saison · rooftop au couchant</p></div>
+<button class="nav prev" aria-label="Photo précédente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nav next" aria-label="Photo suivante"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </section>
 <section class="st" aria-label="Le vin">
 <div class="track"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/03/up-luminous-%C2%A9LeaGil.1-scaled.jpg" alt="Le vin 1" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/07/35-ULT1-scaled.jpg" alt="Le vin 2" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/07/51-ULT1-scaled.jpg" alt="Le vin 3" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/07/39-ULT1-scaled.jpg" alt="Le vin 4" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/03/up-luminous-%C2%A9LeaGil.3-scaled.jpg" alt="Le vin 5" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/03/UltimateProvence-SeaContainers-8.jpg" alt="Le vin 6" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/03/Food-photographer-French-Riviera3.jpeg" alt="Le vin 7" loading="lazy" decoding="async"></div>
-<div class="top"><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lab">Le vin</div></div>
-<button class="nav prev" aria-label="Photo précédente"></button><button class="nav next" aria-label="Photo suivante"></button>
+<div class="cap"><h2>Un flacon,<br>sans étiquette<span class="a">.</span></h2><p>AOP Côtes de Provence · bio</p></div>
+<button class="nav prev" aria-label="Photo précédente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nav next" aria-label="Photo suivante"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </section>
 <section class="st" aria-label="Bien-être">
 <div class="track"><img src="https://www.ultimateprovence.com/wp-content/uploads/2023/10/piscine-chauffee-e1708095009604.webp" alt="Bien-être 1" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2023/10/journee-detente-bon-cadeau-var.webp" alt="Bien-être 2" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/07/27-ULT1-scaled.jpg" alt="Bien-être 3" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/07/21-ULT1-scaled.jpg" alt="Bien-être 4" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/07/20-ULT1-scaled.jpg" alt="Bien-être 5" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2023/10/spa-var-duo.webp" alt="Bien-être 6" loading="lazy" decoding="async"><img src="https://www.ultimateprovence.com/wp-content/uploads/2024/03/%C2%A9Lea-Gill-PADEL-1-scaled.jpg" alt="Bien-être 7" loading="lazy" decoding="async"></div>
-<div class="top"><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lab">Bien-être</div></div>
-<button class="nav prev" aria-label="Photo précédente"></button><button class="nav next" aria-label="Photo suivante"></button>
+<div class="cap"><h2>Le temps,<br>enfin ralenti<span class="a">.</span></h2><p>Piscine · spa · padel</p></div>
+<button class="nav prev" aria-label="Photo précédente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nav next" aria-label="Photo suivante"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </section>
 <nav class="dock" aria-label="Réserver ou appeler">
 <a class="book" href="https://www.secure-hotel-booking.com/smart/Chateaux-et-Vignobles-en-Provence/JBCT/" target="_blank" rel="noopener"><b>Réserver un séjour</b><small>Réouverture le 22 mars 2027</small></a>
@@ -86,9 +89,9 @@ var emb=window.top!==window;
 if(emb){document.documentElement.style.scrollSnapType='none';addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();parent.scrollBy(0,e.deltaY)},{passive:false});var ty=null,tx=0;addEventListener('touchstart',function(e){ty=e.touches[0].clientY;tx=e.touches[0].clientX},{passive:true});addEventListener('touchmove',function(e){if(ty===null)return;var y=e.touches[0].clientY,x=e.touches[0].clientX;if(Math.abs(x-tx)>Math.abs(y-ty))return;e.preventDefault();parent.scrollBy(0,ty-y);ty=y;tx=x},{passive:false});addEventListener('touchend',function(){ty=null});}
 var stories=[];
 document.querySelectorAll('.st').forEach(function(s,k){
- var t=s.querySelector('.track'),bars=s.querySelectorAll('.bars i'),n=bars.length,timer=null,touched=false;
+ var t=s.querySelector('.track'),n=t.querySelectorAll('img').length,pv=s.querySelector('.prev'),nx=s.querySelector('.next'),timer=null,touched=false;
  function idx(){return Math.round(t.scrollLeft/t.clientWidth)}
- function paint(){var i=idx();bars.forEach(function(b,j){b.classList.toggle('on',j<=i)})}
+ function paint(){var i=idx();pv.hidden=i<=0;nx.hidden=i>=n-1}
  function go(d){var i=Math.max(0,Math.min(n-1,idx()+d));t.scrollTo({left:i*t.clientWidth,behavior:'smooth'})}
  function stop(){if(timer){clearInterval(timer);timer=null}}
  function play(){if(touched||timer)return;timer=setInterval(function(){if(idx()>=n-1){stop();return}go(1)},2800)}
@@ -96,10 +99,9 @@ document.querySelectorAll('.st').forEach(function(s,k){
  s.querySelector('.prev').onclick=function(){touched=true;stop();go(-1)};
  s.querySelector('.next').onclick=function(){touched=true;stop();go(1)};
  t.addEventListener('pointerdown',function(){touched=true;stop()});t.addEventListener('touchstart',function(){touched=true;stop()},{passive:true});
- if(k===0){var h=document.createElement('div');h.className='hint';h.textContent='Glisser →';s.appendChild(h);}
  stories.push({el:s,play:play,stop:stop});
 });
-var io=new IntersectionObserver(function(es){es.forEach(function(e){var st=stories.filter(function(x){return x.el===e.target})[0];if(e.intersectionRatio>=.6)st.play();else st.stop();});},{threshold:[0,.6]});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var st=stories.filter(function(x){return x.el===e.target})[0];if(e.intersectionRatio>=.6){st.play();e.target.classList.add('in')}else st.stop();});},{threshold:[0,.6]});
 stories.forEach(function(x){io.observe(x.el)});
 })();
 </script>
