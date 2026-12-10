@@ -93,7 +93,7 @@ h2{font-size:40px}
 
 <script>
 (function(){
-if(window.top!==window&&matchMedia('(hover:hover)').matches){document.documentElement.style.scrollSnapType='none';addEventListener('wheel',function(e){e.preventDefault();parent.scrollBy(0,e.deltaY)},{passive:false});}
+if(window.top!==window){document.documentElement.style.scrollSnapType='none';addEventListener('wheel',function(e){e.preventDefault();parent.scrollBy(0,e.deltaY)},{passive:false});var ty=null;addEventListener('touchstart',function(e){ty=e.touches[0].clientY},{passive:true});addEventListener('touchmove',function(e){if(ty===null)return;var y=e.touches[0].clientY;e.preventDefault();parent.scrollBy(0,ty-y);ty=y},{passive:false});addEventListener('touchend',function(){ty=null});}
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var s=document.querySelectorAll('.slide'),k=0;
 if(!reduce)setInterval(function(){s[k].classList.remove('on');k=(k+1)%s.length;s[k].classList.add('on')},6000);
