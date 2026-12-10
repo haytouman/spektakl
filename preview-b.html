@@ -217,19 +217,24 @@ if(document.readyState==='complete')place();else addEventListener('load',place);
 </script>
 </div>
 </section>
-<div id="aud" style="background:#F7F7F5;padding:8px 20px clamp(48px,6vw,80px);display:flex;flex-direction:column;align-items:center;gap:14px">
-<span style="font-size:15px;color:#62656B">Show me work for</span>
+<div id="aud" style="position:relative;z-index:3;border-top:1px solid #E8E8E6;background:#F7F7F5;padding:clamp(72px,10vw,128px) 20px;display:flex;flex-direction:column;align-items:center;gap:clamp(28px,3.5vw,40px);text-align:center">
+<div style="display:flex;flex-direction:column;gap:12px;align-items:center"><h2 class="wp" style="margin:0;font-size:clamp(40px,6vw,80px);line-height:.95;font-weight:900;letter-spacing:-.04em;color:#111214">Show me work for</h2><p class="tx" style="margin:0;font-size:clamp(18px,2vw,22px);line-height:1.45;color:#62656B">Pick one. The page adapts.</p></div>
 <div class="aud-sw" role="radiogroup" aria-label="Show me work for">
 <button type="button" role="radio" data-aud="ent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Enterprise<span class="xw"> software</span></span></button>
 <button type="button" role="radio" data-aud="smb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v0a3 3 0 01-5.3 1.9A3 3 0 0112 12a3 3 0 01-2.7-1.1A3 3 0 014 9z"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg><span>Local business</span></button>
 </div>
 </div>
 <style>
-.aud-sw{display:inline-flex;padding:4px;border-radius:999px;background:#E8E8E6}
+.aud-sw{display:inline-flex;padding:5px;border-radius:999px;background:#E8E8E6;position:relative}
+#aud .aud-sw button{font-size:18px;padding:18px 28px;gap:10px}
+#aud .aud-sw::after{content:"";position:absolute;inset:-1px;border-radius:999px;box-shadow:0 0 0 0 rgba(17,18,20,.28);animation:audPing 2.4s cubic-bezier(.2,.8,.2,1) infinite;pointer-events:none}
+body.aud-chose #aud .aud-sw::after{animation:none;opacity:0}
+@keyframes audPing{0%{box-shadow:0 0 0 0 rgba(17,18,20,.28)}70%,100%{box-shadow:0 0 0 14px rgba(17,18,20,0)}}
+@media (prefers-reduced-motion:reduce){#aud .aud-sw::after{animation:none}}
 .aud-sw button{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;border:0;background:transparent;color:#111214;font:600 16px/1 Inter,system-ui,sans-serif;padding:14px 22px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s;-webkit-tap-highlight-color:transparent}
 .aud-sw button[aria-checked="true"]{background:#111214;color:#F7F7F5}
 body[data-aud="smb"] .aud-ent,body[data-aud="ent"] .aud-smb{display:none!important}
-@media (max-width:420px){.aud-sw button{font-size:14px;padding:12px 12px;gap:6px}.aud-sw svg{width:17px;height:17px}}@media (max-width:359px){.aud-sw .xw{display:none}}
+@media (max-width:420px){.aud-sw button,#aud .aud-sw button{font-size:14px;padding:13px 13px;gap:6px}.aud-sw svg{width:17px;height:17px}}@media (max-width:359px){.aud-sw .xw{display:none}}
 </style>
 <div class="aud-sw aud-mv" role="radiogroup" aria-label="Show me work for" aria-hidden="true">
 <button type="button" role="radio" data-aud="ent" aria-label="Enterprise software" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="lb">Enterprise<span class="xw"> software</span></span></button>
@@ -248,9 +253,9 @@ var KEY='spk-aud',aud=document.getElementById('aud'),sw=aud.querySelector('.aud-
 var btns=[].slice.call(mv.querySelectorAll('button')),lbs=[].slice.call(mv.querySelectorAll('.lb')),svgs=[].slice.call(mv.querySelectorAll('svg'));
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function first(v){return document.getElementById(v==='ent'?'teams':'concept-up')}
-function set(v,save,jump){document.body.setAttribute('data-aud',v);document.querySelectorAll('.aud-sw button').forEach(function(b){b.setAttribute('aria-checked',b.getAttribute('data-aud')===v?'true':'false')});if(save){try{localStorage.setItem(KEY,v)}catch(e){}}
+function set(v,save,jump){document.body.setAttribute('data-aud',v);document.querySelectorAll('.aud-sw button').forEach(function(b){b.setAttribute('aria-checked',b.getAttribute('data-aud')===v?'true':'false')});if(save){document.body.classList.add('aud-chose');try{localStorage.setItem(KEY,v)}catch(e){}}
  requestAnimationFrame(function(){dispatchEvent(new Event('resize'));dispatchEvent(new Event('spk-aud'));if(jump){var t=first(v);if(t){var y=t.getBoundingClientRect().top+scrollY;scrollTo({top:y,behavior:'smooth'})}}dispatchEvent(new Event('scroll'))})}
-var qq=new URLSearchParams(location.search).get('for'),init=qq==='enterprise'?'ent':qq==='local'?'smb':null;if(!init){try{init=localStorage.getItem(KEY)}catch(e){}}set(init==='ent'?'ent':'smb',false,false);
+var qq=new URLSearchParams(location.search).get('for'),init=qq==='enterprise'?'ent':qq==='local'?'smb':null;if(!init){try{init=localStorage.getItem(KEY)}catch(e){}}else{document.body.classList.add('aud-chose')}if(init)document.body.classList.add('aud-chose');set(init==='ent'?'ent':'smb',false,false);
 sw.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-aud'),true,false)})});
 var P=0;
 btns.forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-aud');if(v===document.body.getAttribute('data-aud'))return;set(v,true,P>.98)});
@@ -261,7 +266,7 @@ function render(p){P=p;var r=sw.getBoundingClientRect(),desk=innerWidth>=900,e=e
  var le=Math.min(1,e/.55);
  lbs.forEach(function(l){l.style.maxWidth=(l.scrollWidth*(1-le))+'px';l.style.opacity=Math.max(0,1-le*1.6)});
  var cs=getComputedStyle(sw.querySelector('button'));var pv=parseFloat(cs.paddingTop),ph=parseFloat(cs.paddingLeft),g=parseFloat(cs.columnGap)||9;
- btns.forEach(function(b){b.style.padding=pv+'px '+(ph+(pv-ph)*le)+'px';b.style.gap=(g*(1-le))+'px'});
+ btns.forEach(function(b){var pd=pv+(12-pv)*le;b.style.padding=pd+'px '+(ph+(12-ph)*le)+'px';b.style.gap=(g*(1-le))+'px'});
  var w=mv.offsetWidth,h=mv.offsetHeight;
  var sx=r.left+r.width/2,sy=r.top+r.height/2,dx,dy,rot=0;
  if(desk){dx=20+h/2;dy=innerHeight/2;rot=90*e}else{dx=innerWidth/2;dy=innerHeight-14-h/2}
@@ -547,12 +552,12 @@ var fs=document.querySelectorAll('.cx .mdb-scr');function fit(){fs.forEach(funct
 <div style="display:flex;flex-direction:column;gap:8px;max-width:620px;flex:1 1 280px">
 <div style="font-size:clamp(20px,2vw,24px);font-weight:800;letter-spacing:-.02em;line-height:1.1">Outman Haytoumi</div>
 <div style="font-size:17px;font-weight:500;color:#62656B;margin-top:-4px">Chief Product &amp; Strategy</div>
-<p class="tx" style="margin:0;font-size:clamp(17px,1.6vw,19px);line-height:1.45;color:#3a3d42">15 years building business communication products and helping customers grow. Now on yours: product design (UI/UX), strategy, product marketing, positioning, messaging—from strategy to premium digital experiences.</p>
-<div style="display:flex;flex-wrap:wrap;gap:6px 22px;font-family:'Instrument Sans',Inter,system-ui,sans-serif;font-size:clamp(17px,1.6vw,19px);color:#111214"><span lang="fr"><span style="color:#62656B">—</span> Le client est roi.</span><span lang="en"><span style="color:#62656B">—</span> Less is more.</span></div>
-<a href="https://www.linkedin.com/in/outman-h-a38a131b/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:2px;font-size:17px;font-weight:600;color:#111214;text-decoration:none;border-bottom:1px solid #111214">LinkedIn →</a>
+<p class="tx" style="margin:12px 0 0;font-size:clamp(17px,1.6vw,19px);line-height:1.45;color:#3a3d42">15 years building business communication products and helping customers grow. Now on yours: product design (UI/UX), strategy, product marketing, positioning, messaging—from strategy to premium digital experiences.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-family:'Instrument Sans',Inter,system-ui,sans-serif;font-size:clamp(17px,1.6vw,19px);color:#111214"><span lang="fr"><span style="color:#62656B">•</span> Le client est roi.</span><span lang="en"><span style="color:#62656B">•</span> Less is more.</span></div>
+<a href="https://www.linkedin.com/in/outman-h-a38a131b/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:16px;font-size:17px;font-weight:600;color:#111214;text-decoration:none;border-bottom:1px solid #111214">LinkedIn →</a>
 </div>
 </div>
-<a class="tx" href="https://calendly.com/outman-haytoumi/30min?hide_gdpr_banner=0&background_color=f7f7f5&text_color=111214&primary_color=111214" target="_blank" rel="noopener" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/outman-haytoumi/30min?hide_gdpr_banner=0&background_color=f7f7f5&text_color=111214&primary_color=111214'});return false}" style="animation-range: entry 30% cover 50%; align-self: flex-start; background: #111214; color: #F7F7F5; text-decoration: none; font-size: 18px; font-weight: 700; padding: 18px 32px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 999px;">Book a demo →</a>
+<div style="display:flex;flex-wrap:wrap;column-gap:clamp(20px,3vw,32px)"><span aria-hidden="true" style="width:clamp(88px,9vw,120px);flex:none"></span><div style="flex:1 1 280px;max-width:620px;display:flex"><a class="tx" href="https://calendly.com/outman-haytoumi/30min?hide_gdpr_banner=0&background_color=f7f7f5&text_color=111214&primary_color=111214" target="_blank" rel="noopener" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/outman-haytoumi/30min?hide_gdpr_banner=0&background_color=f7f7f5&text_color=111214&primary_color=111214'});return false}" style="animation-range: entry 30% cover 50%; align-self: flex-start; background: #111214; color: #F7F7F5; text-decoration: none; font-size: 18px; font-weight: 700; padding: 18px 32px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 999px;">Book a demo →</a></div></div>
 <div style="margin: 20px 0 0; align-self: flex-end; text-align: right; display: flex; flex-direction: column; gap: 4px;"><span class="slogan-f" style="font-family: 'Instrument Sans', Inter, system-ui, sans-serif; font-size: 18px; color: #111214;">To the point.</span><span style="font-size: 14px; color: #62656B;">Spektakl studio</span></div>
 </div>
 </footer>
