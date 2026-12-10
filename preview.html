@@ -231,29 +231,57 @@ if(document.readyState==='complete')place();else addEventListener('load',place);
 body[data-aud="smb"] .aud-ent,body[data-aud="ent"] .aud-smb{display:none!important}
 @media (max-width:420px){.aud-sw button{font-size:14px;padding:12px 12px;gap:6px}.aud-sw svg{width:17px;height:17px}}@media (max-width:359px){.aud-sw .xw{display:none}}
 </style>
-<div class="aud-fl" role="radiogroup" aria-label="Show me work for">
-<button type="button" role="radio" data-aud="ent" aria-label="Enterprise software"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
-<button type="button" role="radio" data-aud="smb" aria-label="Local business"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v0a3 3 0 01-5.3 1.9A3 3 0 0112 12a3 3 0 01-2.7-1.1A3 3 0 014 9z"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg></button>
+<div class="aud-sw aud-mv" role="radiogroup" aria-label="Show me work for" aria-hidden="true">
+<button type="button" role="radio" data-aud="ent" aria-label="Enterprise software" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="lb">Enterprise<span class="xw"> software</span></span></button>
+<button type="button" role="radio" data-aud="smb" aria-label="Local business" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v0a3 3 0 01-5.3 1.9A3 3 0 0112 12a3 3 0 01-2.7-1.1A3 3 0 014 9z"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg><span class="lb">Local business</span></button>
 </div>
+<div class="aud-tip" aria-hidden="true"></div>
 <style>
-.aud-fl{position:fixed;z-index:60;left:20px;top:50%;transform:translate(-140%,-50%);display:flex;flex-direction:column;gap:4px;padding:4px;border-radius:999px;background:rgba(232,232,230,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(17,18,20,.12);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;opacity:0}
-.aud-fl.on{transform:translate(0,-50%);opacity:1}
-.aud-fl button{width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:#111214;cursor:pointer;transition:background .25s,color .25s;-webkit-tap-highlight-color:transparent}
-.aud-fl button[aria-checked="true"]{background:#111214;color:#F7F7F5}
-.aud-fl button{position:relative}.aud-fl button::after{content:attr(aria-label);position:absolute;left:calc(100% + 12px);top:50%;transform:translate(-4px,-50%);background:#111214;color:#F7F7F5;font:500 13px/1 Inter,system-ui,sans-serif;padding:8px 11px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s,transform .12s}@media (hover:hover) and (min-width:900px){.aud-fl button:hover::after,.aud-fl button:focus-visible::after{opacity:1;transform:translate(0,-50%)}}
-
-@media (max-width:899px){.aud-fl{left:50%;top:auto;bottom:calc(14px + env(safe-area-inset-bottom));flex-direction:row;transform:translate(-50%,160%)}.aud-fl.on{transform:translate(-50%,0)}}
+.aud-mv{position:fixed;left:0;top:0;z-index:60;margin:0;opacity:0;pointer-events:none;will-change:transform;transform-origin:50% 50%}
+.aud-mv .lb{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:middle}
+.aud-mv svg{flex:none;will-change:transform}
+.aud-tip{position:fixed;z-index:61;left:0;top:0;background:#111214;color:#F7F7F5;font:500 13px/1 Inter,system-ui,sans-serif;padding:8px 11px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
 </style>
 <script>
-(function(){var KEY='spk-aud',aud=document.getElementById('aud'),fl=document.querySelector('.aud-fl');
+(function(){var MODE='b';var q0=new URLSearchParams(location.search).get('sw');if(q0==='a'||q0==='b')MODE=q0;
+var KEY='spk-aud',aud=document.getElementById('aud'),sw=aud.querySelector('.aud-sw'),mv=document.querySelector('.aud-mv'),tip=document.querySelector('.aud-tip'),foot=document.querySelector('footer');
+var btns=[].slice.call(mv.querySelectorAll('button')),lbs=[].slice.call(mv.querySelectorAll('.lb')),svgs=[].slice.call(mv.querySelectorAll('svg'));
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function first(v){return document.getElementById(v==='ent'?'teams':'concept-up')}
-function set(v,save,jump){document.body.setAttribute('data-aud',v);document.querySelectorAll('.aud-sw button,.aud-fl button').forEach(function(b){b.setAttribute('aria-checked',b.getAttribute('data-aud')===v?'true':'false')});if(save){try{localStorage.setItem(KEY,v)}catch(e){}}
+function set(v,save,jump){document.body.setAttribute('data-aud',v);document.querySelectorAll('.aud-sw button').forEach(function(b){b.setAttribute('aria-checked',b.getAttribute('data-aud')===v?'true':'false')});if(save){try{localStorage.setItem(KEY,v)}catch(e){}}
  requestAnimationFrame(function(){dispatchEvent(new Event('resize'));dispatchEvent(new Event('spk-aud'));if(jump){var t=first(v);if(t){var y=t.getBoundingClientRect().top+scrollY;scrollTo({top:y,behavior:'smooth'})}}dispatchEvent(new Event('scroll'))})}
-var q=new URLSearchParams(location.search).get('for'),init=q==='enterprise'?'ent':q==='local'?'smb':null;if(!init){try{init=localStorage.getItem(KEY)}catch(e){}}set(init==='ent'?'ent':'smb',false,false);
-document.querySelectorAll('.aud-sw button').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-aud'),true,false)})});
-document.querySelectorAll('.aud-fl button').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-aud');if(v===document.body.getAttribute('data-aud'))return;set(v,true,true)})});
-function vis(){var r=aud.getBoundingClientRect(),foot=document.querySelector('footer'),fr=foot?foot.getBoundingClientRect():null;var past=r.bottom<0,atFoot=fr&&fr.top<innerHeight*.6;fl.classList.toggle('on',past&&!atFoot)}
-addEventListener('scroll',function(){requestAnimationFrame(vis)},{passive:true});vis();})();
+var qq=new URLSearchParams(location.search).get('for'),init=qq==='enterprise'?'ent':qq==='local'?'smb':null;if(!init){try{init=localStorage.getItem(KEY)}catch(e){}}set(init==='ent'?'ent':'smb',false,false);
+sw.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-aud'),true,false)})});
+var P=0;
+btns.forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-aud');if(v===document.body.getAttribute('data-aud'))return;set(v,true,P>.98)});
+ b.addEventListener('mouseenter',function(){if(P<.98||innerWidth<900||!matchMedia('(hover:hover)').matches)return;var r=b.getBoundingClientRect();tip.textContent=b.getAttribute('aria-label');tip.style.transform='translate('+(r.right+12)+'px,'+(r.top+r.height/2-tip.offsetHeight/2)+'px)';tip.style.opacity=1});
+ b.addEventListener('mouseleave',function(){tip.style.opacity=0})});
+function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+function render(p){P=p;var r=sw.getBoundingClientRect(),desk=innerWidth>=900,e=ease(Math.min(1,Math.max(0,p)));
+ var le=Math.min(1,e/.55);
+ lbs.forEach(function(l){l.style.maxWidth=(l.scrollWidth*(1-le))+'px';l.style.opacity=Math.max(0,1-le*1.6)});
+ var cs=getComputedStyle(sw.querySelector('button'));var pv=parseFloat(cs.paddingTop),ph=parseFloat(cs.paddingLeft),g=parseFloat(cs.columnGap)||9;
+ btns.forEach(function(b){b.style.padding=pv+'px '+(ph+(pv-ph)*le)+'px';b.style.gap=(g*(1-le))+'px'});
+ var w=mv.offsetWidth,h=mv.offsetHeight;
+ var sx=r.left+r.width/2,sy=r.top+r.height/2,dx,dy,rot=0;
+ if(desk){dx=20+h/2;dy=innerHeight/2;rot=90*e}else{dx=innerWidth/2;dy=innerHeight-14-h/2}
+ var me=MODE==='a'?e:e,cx=sx+(dx-sx)*me,cy=sy+(dy-sy)*me;
+ svgs.forEach(function(s){s.style.transform='rotate('+(-rot)+'deg)'});
+ mv.style.transform='translate('+(cx-w/2)+'px,'+(cy-h/2)+'px) rotate('+rot+'deg)';
+ mv.style.background='rgba(232,232,230,'+(1-.08*e)+')';mv.style.boxShadow='0 8px 24px rgba(17,18,20,'+(.12*e)+')';
+ var fr=foot?foot.getBoundingClientRect():null,atFoot=fr&&fr.top<innerHeight*.6&&p>.98;
+ var show=p>0.001&&!atFoot;mv.style.opacity=show?1:0;mv.style.pointerEvents=show?'auto':'none';mv.setAttribute('aria-hidden',show?'false':'true');btns.forEach(function(b){b.tabIndex=show?0:-1});
+ sw.style.visibility=p>0.001?'hidden':'visible';if(!show)tip.style.opacity=0}
+/* A: scroll-linked */
+function progA(){var r=sw.getBoundingClientRect(),vh=innerHeight,s=vh*.35,en=-vh*.25;return Math.min(1,Math.max(0,(s-r.top)/(s-en)))}
+/* B: one glide */
+var tgt=0,anim=null;
+function wantB(){var r=sw.getBoundingClientRect();return r.top<innerHeight*.12?1:0}
+function glide(to){if(to===tgt&&anim)return;tgt=to;if(RM){cancelAnimationFrame(anim);anim=null;render(to);return}var from=P,t0=performance.now(),D=620*Math.abs(to-from)+80;cancelAnimationFrame(anim);
+ (function step(t){var k=Math.min(1,(t-t0)/D);render(from+(to-from)*k);if(k<1)anim=requestAnimationFrame(step);else anim=null})(t0)}
+function tick(){if(MODE==='a'){render(RM?(progA()>.5?1:0):progA())}else{var w=wantB();if(w!==tgt)glide(w);else if(!anim)render(tgt)}}
+addEventListener('scroll',function(){requestAnimationFrame(tick)},{passive:true});addEventListener('resize',function(){requestAnimationFrame(tick)});
+tgt=wantB();render(tgt);})();
 </script>
 
 
@@ -516,7 +544,7 @@ var fs=document.querySelectorAll('.cx .mdb-scr');function fit(){fs.forEach(funct
 <span style="font-size:15px;color:#62656B">Behind Spektakl</span>
 <div style="font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.05">Outman Haytoumi</div>
 <div style="font-size:17px;font-weight:600">Chief Product &amp; Strategy</div>
-<p style="margin:4px 0 0;font-size:clamp(17px,1.8vw,20px);line-height:1.5;color:#3a3d42">15 years building business communication products, from network engineering to product strategy. Founder of an internal venture, mentor at Article 1.</p>
+<p style="margin:4px 0 0;font-size:clamp(17px,1.8vw,20px);line-height:1.5;color:#3a3d42">15 years building business communication products. Now on yours: positioning, product marketing, UX—from strategy to screens your clients feel.</p>
 <a href="https://www.linkedin.com/in/outman-h-a38a131b/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:6px;font-size:16px;font-weight:600;color:#111214;text-decoration:none;border-bottom:1px solid #111214">LinkedIn →</a>
 </div>
 </div>
