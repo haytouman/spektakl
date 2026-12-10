@@ -269,7 +269,7 @@ function render(p){P=p;var r=sw.getBoundingClientRect(),desk=innerWidth>=900,e=e
  btns.forEach(function(b){var pd=pv+(12-pv)*le;b.style.padding=pd+'px '+(ph+(12-ph)*le)+'px';b.style.gap=(g*(1-le))+'px'});
  var w=mv.offsetWidth,h=mv.offsetHeight;
  var sx=r.left+r.width/2,sy=r.top+r.height/2,dx,dy,rot=0;
- if(desk){dx=20+h/2;dy=innerHeight/2;rot=90*e}else{dx=innerWidth/2;dy=innerHeight-14-h/2}
+ if(desk){dx=20+h/2;dy=innerHeight/2;rot=90*e}else{dx=16+w/2;dy=innerHeight-16-h/2}
  var me=MODE==='a'?e:e,cx=sx+(dx-sx)*me,cy=sy+(dy-sy)*me;
  svgs.forEach(function(s){s.style.transform='rotate('+(-rot)+'deg)'});
  mv.style.transform='translate('+(cx-w/2)+'px,'+(cy-h/2)+'px) rotate('+rot+'deg)';
