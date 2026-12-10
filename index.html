@@ -119,6 +119,8 @@ body{margin:0;background:#F7F7F5}a{color:inherit}button{font-family:inherit;curs
 @media (prefers-reduced-motion:reduce){#groupchat .dev-ph,#groupchat .pf-mob img{animation:none}}
 </style>
 
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 </head>
 <body>
 
@@ -147,7 +149,7 @@ body{margin:0;background:#F7F7F5}a{color:inherit}button{font-family:inherit;curs
 <span class="wd" style="animation-range: entry 30% entry 85%;">Iterate.</span>
 <span class="wd" style="animation-range: entry 45% entry 100%;">Ship.</span>
 </div>
-<p class="tx intro" style="margin: 0; font-size: clamp(18px, 2vw, 24px); line-height: 1.5; max-width: 620px;">Working software in the real product, previewed live, decided on screen. Hours, not sprints.</p>
+<p class="tx intro" style="margin: 0; font-size: clamp(18px, 2vw, 24px); line-height: 1.5; max-width: 620px;">Live interactive prototypes—decided on screen, not in slides. See it before you commit.</p>
 <div class="seq" aria-hidden="true"><div class="seq-stage"></div></div>
 <style>
 .seq{--pw:min(250px,56vw);--ph:calc((var(--pw) - 18px) / .458 + 18px);--run:95vh;height:calc(var(--ph) + var(--run));margin-top:clamp(32px,5vw,64px);view-timeline-name:--seq;view-timeline-axis:block}
@@ -215,9 +217,75 @@ if(document.readyState==='complete')place();else addEventListener('load',place);
 </script>
 </div>
 </section>
+<div id="aud" style="background:#F7F7F5;padding:8px 20px clamp(48px,6vw,80px);display:flex;flex-direction:column;align-items:center;gap:14px">
+<span style="font-size:15px;color:#62656B">Show me work for</span>
+<div class="aud-sw" role="radiogroup" aria-label="Show me work for">
+<button type="button" role="radio" data-aud="ent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Enterprise<span class="xw"> software</span></span></button>
+<button type="button" role="radio" data-aud="smb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v0a3 3 0 01-5.3 1.9A3 3 0 0112 12a3 3 0 01-2.7-1.1A3 3 0 014 9z"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg><span>Local business</span></button>
+</div>
+</div>
+<style>
+.aud-sw{display:inline-flex;padding:4px;border-radius:999px;background:#E8E8E6}
+.aud-sw button{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;border:0;background:transparent;color:#111214;font:600 16px/1 Inter,system-ui,sans-serif;padding:14px 22px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s;-webkit-tap-highlight-color:transparent}
+.aud-sw button[aria-checked="true"]{background:#111214;color:#F7F7F5}
+body[data-aud="smb"] .aud-ent,body[data-aud="ent"] .aud-smb{display:none!important}
+@media (max-width:420px){.aud-sw button{font-size:14px;padding:12px 12px;gap:6px}.aud-sw svg{width:17px;height:17px}}@media (max-width:359px){.aud-sw .xw{display:none}}
+</style>
+<div class="aud-sw aud-mv" role="radiogroup" aria-label="Show me work for" aria-hidden="true">
+<button type="button" role="radio" data-aud="ent" aria-label="Enterprise software" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="lb">Enterprise<span class="xw"> software</span></span></button>
+<button type="button" role="radio" data-aud="smb" aria-label="Local business" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v0a3 3 0 01-5.3 1.9A3 3 0 0112 12a3 3 0 01-2.7-1.1A3 3 0 014 9z"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg><span class="lb">Local business</span></button>
+</div>
+<div class="aud-tip" aria-hidden="true"></div>
+<style>
+.aud-mv{position:fixed;left:0;top:0;z-index:60;margin:0;opacity:0;transition:opacity .3s;pointer-events:none;will-change:transform;transform-origin:50% 50%}
+.aud-mv .lb{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:middle}
+.aud-mv svg{flex:none;will-change:transform}
+.aud-tip{position:fixed;z-index:61;left:0;top:0;background:#111214;color:#F7F7F5;font:500 13px/1 Inter,system-ui,sans-serif;padding:8px 11px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
+</style>
+<script>
+(function(){var MODE='a';var q0=new URLSearchParams(location.search).get('sw');if(q0==='a'||q0==='b')MODE=q0;
+var KEY='spk-aud',aud=document.getElementById('aud'),sw=aud.querySelector('.aud-sw'),mv=document.querySelector('.aud-mv'),tip=document.querySelector('.aud-tip');
+var btns=[].slice.call(mv.querySelectorAll('button')),lbs=[].slice.call(mv.querySelectorAll('.lb')),svgs=[].slice.call(mv.querySelectorAll('svg'));
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function first(v){return document.getElementById(v==='ent'?'teams':'concept-up')}
+function set(v,save,jump){document.body.setAttribute('data-aud',v);document.querySelectorAll('.aud-sw button').forEach(function(b){b.setAttribute('aria-checked',b.getAttribute('data-aud')===v?'true':'false')});if(save){try{localStorage.setItem(KEY,v)}catch(e){}}
+ requestAnimationFrame(function(){dispatchEvent(new Event('resize'));dispatchEvent(new Event('spk-aud'));if(jump){var t=first(v);if(t){var y=t.getBoundingClientRect().top+scrollY;scrollTo({top:y,behavior:'smooth'})}}dispatchEvent(new Event('scroll'))})}
+var qq=new URLSearchParams(location.search).get('for'),init=qq==='enterprise'?'ent':qq==='local'?'smb':null;if(!init){try{init=localStorage.getItem(KEY)}catch(e){}}set(init==='ent'?'ent':'smb',false,false);
+sw.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-aud'),true,false)})});
+var P=0;
+btns.forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-aud');if(v===document.body.getAttribute('data-aud'))return;set(v,true,P>.98)});
+ b.addEventListener('mouseenter',function(){if(P<.98||innerWidth<900||!matchMedia('(hover:hover)').matches)return;var r=b.getBoundingClientRect();tip.textContent=b.getAttribute('aria-label');tip.style.transform='translate('+(r.right+12)+'px,'+(r.top+r.height/2-tip.offsetHeight/2)+'px)';tip.style.opacity=1});
+ b.addEventListener('mouseleave',function(){tip.style.opacity=0})});
+function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+function render(p){P=p;var r=sw.getBoundingClientRect(),desk=innerWidth>=900,e=ease(Math.min(1,Math.max(0,p)));
+ var le=Math.min(1,e/.55);
+ lbs.forEach(function(l){l.style.maxWidth=(l.scrollWidth*(1-le))+'px';l.style.opacity=Math.max(0,1-le*1.6)});
+ var cs=getComputedStyle(sw.querySelector('button'));var pv=parseFloat(cs.paddingTop),ph=parseFloat(cs.paddingLeft),g=parseFloat(cs.columnGap)||9;
+ btns.forEach(function(b){b.style.padding=pv+'px '+(ph+(pv-ph)*le)+'px';b.style.gap=(g*(1-le))+'px'});
+ var w=mv.offsetWidth,h=mv.offsetHeight;
+ var sx=r.left+r.width/2,sy=r.top+r.height/2,dx,dy,rot=0;
+ if(desk){dx=20+h/2;dy=innerHeight/2;rot=90*e}else{dx=innerWidth/2;dy=innerHeight-14-h/2}
+ var me=MODE==='a'?e:e,cx=sx+(dx-sx)*me,cy=sy+(dy-sy)*me;
+ svgs.forEach(function(s){s.style.transform='rotate('+(-rot)+'deg)'});
+ mv.style.transform='translate('+(cx-w/2)+'px,'+(cy-h/2)+'px) rotate('+rot+'deg)';
+ mv.style.background='rgba(232,232,230,'+(1-.08*e)+')';mv.style.boxShadow='0 8px 24px rgba(17,18,20,'+(.12*e)+')';
+ var foot=document.querySelector('footer'),fr=foot?foot.getBoundingClientRect():null,atFoot=fr&&fr.top<innerHeight*.75&&p>.98;
+ var show=p>0.001&&!atFoot;mv.style.opacity=show?1:0;mv.style.pointerEvents=show?'auto':'none';mv.setAttribute('aria-hidden',show?'false':'true');btns.forEach(function(b){b.tabIndex=show?0:-1});
+ sw.style.visibility=p>0.001?'hidden':'visible';if(!show)tip.style.opacity=0}
+/* A: scroll-linked */
+function progA(){var r=sw.getBoundingClientRect(),vh=innerHeight,s=vh*.35,en=-vh*.25;return Math.min(1,Math.max(0,(s-r.top)/(s-en)))}
+/* B: one glide */
+var tgt=0,anim=null;
+function wantB(){var r=sw.getBoundingClientRect();return r.top<innerHeight*.12?1:0}
+function glide(to){if(to===tgt&&anim)return;tgt=to;if(RM){cancelAnimationFrame(anim);anim=null;render(to);return}var from=P,t0=performance.now(),D=620*Math.abs(to-from)+80;cancelAnimationFrame(anim);
+ (function step(t){var k=Math.min(1,(t-t0)/D);render(from+(to-from)*k);if(k<1)anim=requestAnimationFrame(step);else anim=null})(t0)}
+function tick(){if(MODE==='a'){render(RM?(progA()>.5?1:0):progA())}else{var w=wantB();if(w!==tgt)glide(w);else if(!anim)render(tgt)}}
+addEventListener('scroll',function(){requestAnimationFrame(tick)},{passive:true});addEventListener('resize',function(){requestAnimationFrame(tick)});
+tgt=wantB();render(tgt);})();
+</script>
 
 
-<section id="concept-up" class="cx" style="--run:325vh;--sp:300vh;position: relative; z-index: 3; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px); --acc:#1F4D3A;">
+<section id="concept-up" class="aud-smb cx" style="--run:325vh;--sp:300vh;position: relative; z-index: 3; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px); --acc:#1F4D3A;">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
 <h2 class="wp" style="margin: 0; font-size: clamp(44px, 7vw, 96px); line-height: 0.95; font-weight: 900; letter-spacing: -0.04em;">Premium, online too</h2>
@@ -228,18 +296,18 @@ if(document.readyState==='complete')place();else addEventListener('load',place);
 <figure><div class="dev-ph"><div class="mdb-scr"><iframe src="concepts/ultimate-provence.html?v=12" title="Ultimate Provence, redesigned mobile homepage" loading="lazy"></iframe></div></div></figure>
 </div></div>
 <div class="pf-facts" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px 56px; font-size: 17px; margin-top: 24px; color: #62656B;">
-<span class="fx" style="animation-range: entry 20% cover 40%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Feel the place</b>vines, rooftop, spa before a single word</span>
-<span class="fx" style="animation-range: entry 35% cover 46%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Photos, not words</b>32 shots, swiped like stories</span>
-<span class="fx" style="animation-range: entry 50% cover 52%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">1 tap</b>to book or call, always in reach</span>
+<span class="fx" style="animation-range: entry 20% cover 40%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Feel the place</b> vines, rooftop, spa before a single word</span>
+<span class="fx" style="animation-range: entry 35% cover 46%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Photos, not words</b> 32 shots, swiped like stories</span>
+<span class="fx" style="animation-range: entry 50% cover 52%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">1 tap</b> to book or call, always in reach</span>
 </div>
 </div>
 </section>
-<section id="teams" style="position: relative; z-index: 1; border-top: 1px solid #E8E8E6; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px);">
+<section id="teams" class="aud-ent" style="position: relative; z-index: 1; border-top: 1px solid #E8E8E6; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px);">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
 <h2 class="wp" style="margin: 0; font-size: clamp(44px, 7vw, 96px); line-height: 0.95; font-weight: 900; letter-spacing: -0.04em;">New product</h2>
-<p class="tx intro" style="margin: 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.45;">Your idea, shipped as an MVP people actually use. Here: business telephony built natively inside Microsoft Teams, within its rules.</p>
+<p class="tx intro" style="margin: 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.45;">Turn a strategic vision into a product people genuinely want to use. Here: business telephony designed natively for Microsoft Teams—feeling effortless within strict platform rules.</p>
 </div>
 <div class="tx" role="group" aria-label="Show before or after" style="display: flex; background: #E8E8E6; border-radius: 999px; padding: 5px;">
 <button data-btn="t" data-v="before" style="border: 0; border-radius: 999px; min-height: 44px; padding: 10px 22px; font-size: 15px; font-weight: 700; ">Before</button>
@@ -262,18 +330,18 @@ if(document.readyState==='complete')place();else addEventListener('load',place);
 </div>
 </div>
 <div class="pf-facts" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px 56px; font-size: 17px; margin-top: 24px; color: #62656B;">
-<span class="fx" style="animation-range: entry 20% cover 40%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Ahead from day one</b>benchmarked against the competition first</span>
-<span class="fx" style="animation-range: entry 35% cover 46%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Lives where users already are</b>inside Teams, nothing to install or learn</span>
+<span class="fx" style="animation-range: entry 20% cover 40%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Ahead from day one</b> benchmarked against the competition first</span>
+<span class="fx" style="animation-range: entry 35% cover 46%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Lives where users already are</b> inside Teams, nothing to install or learn</span>
 </div>
 </div>
 </section>
 
-<section id="facelift" style="position: relative; z-index: 2; border-top: 1px solid #E8E8E6; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px);">
+<section id="facelift" class="aud-ent" style="position: relative; z-index: 2; border-top: 1px solid #E8E8E6; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px);">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
 <h2 class="wp" style="margin: 0; font-size: clamp(44px, 7vw, 96px); line-height: 0.95; font-weight: 900; letter-spacing: -0.04em;">Modernization</h2>
-<p class="tx intro" style="margin: 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.45; color: #111214;">A redesign of your existing app, same backend. Here: a dated telephony client modernized into a calm workspace.</p>
+<p class="tx intro" style="margin: 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.45; color: #111214;">Breathe new life into mission-critical legacy tools without touching the backend. Here: a cluttered telephony client reimagined through clarity and calm UX.</p>
 </div>
 <div class="tx" role="group" aria-label="Show before or after" style="display: flex; background: #E8E8E6; border-radius: 999px; padding: 5px;">
 <button data-btn="f" data-v="before" style="border: 0; border-radius: 999px; min-height: 44px; padding: 10px 22px; font-size: 15px; font-weight: 700; ">Before</button>
@@ -351,19 +419,19 @@ window.__zm2=f;
 </div>
 </div>
 <div class="pf-facts" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px 56px; font-size: 17px; margin-top: 24px; color: #62656B;">
-<span class="fx" style="animation-range: entry 20% cover 40%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">UX beyond layout</b>the app now starts in a blink</span>
-<span class="fx" style="animation-range: entry 35% cover 46%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Fits every screen</b>3 layouts and dark mode, each user picks</span>
-<span class="fx" style="animation-range: entry 50% cover 52%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">White label</b>one product, every operator’s look</span>
+<span class="fx" style="animation-range: entry 20% cover 40%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Design meets engineering</b> strip away the bloat so the app launches in a blink</span>
+<span class="fx" style="animation-range: entry 35% cover 46%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Fits every screen</b> 3 layouts and dark mode, each user picks</span>
+<span class="fx" style="animation-range: entry 50% cover 52%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">White label</b> one product, every operator’s look</span>
 </div>
 </div>
 </section>
 
-<section id="groupchat" style="position: relative; z-index: 3; border-top: 1px solid #E8E8E6; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px);">
+<section id="groupchat" class="aud-ent" style="position: relative; z-index: 3; border-top: 1px solid #E8E8E6; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px);">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
 <h2 class="wp" style="margin: 0; font-size: clamp(44px, 7vw, 96px); line-height: 0.95; font-weight: 900; letter-spacing: -0.04em;">New UX</h2>
-<p class="tx intro" style="margin: 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.45;">Your live product, extended without breaking it. Here: group chat, prototyped in the real app instead of debated in a spec.</p>
+<p class="tx intro" style="margin: 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.45;">Evolve your flagship product with confidence, not guesswork. Here: group chat designed and tested live inside the real app—replacing months of static specs.</p>
 </div>
 <div class="tx" role="group" aria-label="Show before or after" style="display: flex; background: #E8E8E6; border-radius: 999px; padding: 5px;">
 <button data-btn="g" data-v="before" style="border: 0; border-radius: 999px; min-height: 44px; padding: 10px 22px; font-size: 15px; font-weight: 700; ">Before</button>
@@ -387,12 +455,12 @@ window.__zm2=f;
 </div>
 </div>
 <div class="pf-facts" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px 56px; font-size: 17px; margin-top: 24px;">
-<span class="fx" style="animation-range: entry 20% cover 40%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Proven before built</b>tested live in the product first</span>
-<span class="fx" style="animation-range: entry 35% cover 46%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Shaped by users</b>each version refined with real testers</span>
+<span class="fx" style="animation-range: entry 20% cover 40%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Validated by design</b> experienced in the real product before a single sprint is wasted</span>
+<span class="fx" style="animation-range: entry 35% cover 46%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Shaped by users</b> each version refined with real testers</span>
 </div>
 </div>
 </section>
-<section id="concept" class="cx" style="--run:260vh;--sp:240vh;position: relative; z-index: 3; border-top: 1px solid #E8E8E6; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px); --acc:#1F4D3A;">
+<section id="concept" class="aud-smb cx" style="--run:260vh;--sp:240vh;position: relative; z-index: 3; border-top: 1px solid #E8E8E6; background: #F7F7F5; color: #111214; padding: clamp(64px, 8vw, 104px) 20px clamp(64px, 8vw, 104px); --acc:#1F4D3A;">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
 <h2 class="wp" style="margin: 0; font-size: clamp(44px, 7vw, 96px); line-height: 0.95; font-weight: 900; letter-spacing: -0.04em;">Any industry</h2>
@@ -403,9 +471,9 @@ window.__zm2=f;
 <figure><div class="dev-ph"><div class="mdb-scr"><iframe src="concepts/maison-de-bacon.html?v=10" title="Maison de Bacon, redesigned mobile homepage" loading="lazy"></iframe></div></div></figure>
 </div></div>
 <div class="pf-facts" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px 56px; font-size: 17px; margin-top: 24px; color: #62656B;">
-<span class="fx" style="animation-range: entry 20% cover 40%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Feel the place</b>the sea and the evening before a single word</span>
-<span class="fx" style="animation-range: entry 35% cover 46%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">1 tap</b>to book or call, always in reach</span>
-<span class="fx" style="animation-range: entry 50% cover 52%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Trust at a glance</b>Michelin, Gault&amp;Millau, 4.7/5 before booking</span>
+<span class="fx" style="animation-range: entry 20% cover 40%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Feel the place</b> the sea and the evening before a single word</span>
+<span class="fx" style="animation-range: entry 35% cover 46%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">1 tap</b> to book or call, always in reach</span>
+<span class="fx" style="animation-range: entry 50% cover 52%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Trust at a glance</b> Michelin, Gault&amp;Millau, 4.7/5 before booking</span>
 </div>
 </div>
 <style>
@@ -435,7 +503,7 @@ var fs=document.querySelectorAll('.cx .mdb-scr');function fit(){fs.forEach(funct
 </script>
 </section>
 
-<section id="concept-labo" class="cx" style="--run:325vh;--sp:300vh;position: relative; z-index: 3; background: #F7F7F5; color: #111214; padding: 0 20px clamp(64px, 8vw, 104px); --acc:#1F4D3A;">
+<section id="concept-labo" class="aud-smb cx" style="--run:325vh;--sp:300vh;position: relative; z-index: 3; background: #F7F7F5; color: #111214; padding: 0 20px clamp(64px, 8vw, 104px); --acc:#1F4D3A;">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
 <p class="tx intro" style="margin: 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.45; color: #111214;">Le Labo, a coworking space in Nice.</p>
@@ -445,13 +513,13 @@ var fs=document.querySelectorAll('.cx .mdb-scr');function fit(){fs.forEach(funct
 <figure><div class="dev-ph"><div class="mdb-scr"><iframe src="concepts/le-labo.html?v=2" title="Le Labo, redesigned mobile homepage" loading="lazy"></iframe></div></div></figure>
 </div></div>
 <div class="pf-facts" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px 56px; font-size: 17px; margin-top: 24px; color: #62656B;">
-<span class="fx" style="animation-range: entry 20% cover 40%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Feel the place</b>the light, the people, the table before a single word</span>
-<span class="fx" style="animation-range: entry 35% cover 46%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">1 tap</b>to visit or call, always in reach</span>
-<span class="fx" style="animation-range: entry 50% cover 52%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Price at a glance</b>from €30 a day, no digging</span>
+<span class="fx" style="animation-range: entry 20% cover 40%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Feel the place</b> the light, the people, the table before a single word</span>
+<span class="fx" style="animation-range: entry 35% cover 46%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">1 tap</b> to visit or call, always in reach</span>
+<span class="fx" style="animation-range: entry 50% cover 52%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Price at a glance</b> from €30 a day, no digging</span>
 </div>
 </div>
 </section>
-<section id="concept-fb" class="cx" style="--run:260vh;--sp:240vh;position: relative; z-index: 3; background: #F7F7F5; color: #111214; padding: 0 20px clamp(64px, 8vw, 104px); --acc:#1F4D3A;">
+<section id="concept-fb" class="aud-smb cx" style="--run:260vh;--sp:240vh;position: relative; z-index: 3; background: #F7F7F5; color: #111214; padding: 0 20px clamp(64px, 8vw, 104px); --acc:#1F4D3A;">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px;">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
 <p class="tx intro" style="margin: 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.45; color: #111214;">Full Bloom Café, a specialty coffee shop in Nice.</p>
@@ -461,18 +529,30 @@ var fs=document.querySelectorAll('.cx .mdb-scr');function fit(){fs.forEach(funct
 <figure><div class="dev-ph"><div class="mdb-scr"><iframe src="concepts/full-bloom.html?v=1" title="Full Bloom Café, redesigned mobile homepage" loading="lazy"></iframe></div></div></figure>
 </div></div>
 <div class="pf-facts" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px 56px; font-size: 17px; margin-top: 24px; color: #62656B;">
-<span class="fx" style="animation-range: entry 20% cover 40%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Feel the place</b>coffee, dogs, neighbours before a single word</span>
-<span class="fx" style="animation-range: entry 35% cover 46%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Menu, 1 tap</b>always on screen, never buried</span>
-<span class="fx" style="animation-range: entry 50% cover 52%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Message, 1 tap</b>straight to their Instagram inbox</span>
+<span class="fx" style="animation-range: entry 20% cover 40%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Feel the place</b> coffee, dogs, neighbours before a single word</span>
+<span class="fx" style="animation-range: entry 35% cover 46%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Menu, 1 tap</b> always on screen, never buried</span>
+<span class="fx" style="animation-range: entry 50% cover 52%;"><b style="color: #111214; font-size: 28px; font-weight: 900; display: block;">Message, 1 tap</b> straight to their Instagram inbox</span>
 </div>
 </div>
 </section>
 
 
+
+
 <footer style="position: relative; z-index: 4; border-top: 1px solid #E8E8E6; background: #F7F7F5; color: #111214; padding: clamp(80px, 10vw, 140px) 20px;">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px;">
 <div class="wpe" style="font-size: clamp(44px, 8vw, 120px); font-weight: 900; line-height: 0.95; letter-spacing: -0.04em;">Your business, as your clients should feel it.</div>
-<a class="tx" href="https://www.linkedin.com/in/outman-h-a38a131b/" style="animation-range: entry 30% cover 50%; align-self: flex-start; background: #111214; color: #F7F7F5; text-decoration: none; font-size: 18px; font-weight: 700; padding: 18px 32px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 999px;">Let's talk →</a>
+<div id="about" style="display:flex;flex-wrap:wrap;align-items:center;gap:clamp(20px,3vw,32px);margin:clamp(56px,9vw,120px) 0 clamp(12px,2vw,24px)">
+<img src="img/outman.jpg?v=3" alt="Outman Haytoumi" width="120" height="120" loading="lazy" style="width:clamp(88px,9vw,120px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block">
+<div style="display:flex;flex-direction:column;gap:8px;max-width:620px;flex:1 1 280px">
+<div style="font-size:clamp(20px,2vw,24px);font-weight:800;letter-spacing:-.02em;line-height:1.1">Outman Haytoumi</div>
+<div style="font-size:17px;font-weight:500;color:#62656B;margin-top:-4px">Chief Product &amp; Strategy</div>
+<p class="tx" style="margin:0;font-size:clamp(17px,1.6vw,19px);line-height:1.45;color:#3a3d42">15 years building business communication products and helping customers grow. Now on yours: product design (UI/UX), strategy, product marketing, positioning, messaging. From strategy to screens your clients feel.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px 22px;font-family:'Instrument Sans',Inter,system-ui,sans-serif;font-size:clamp(17px,1.6vw,19px);color:#111214"><span lang="fr"><span style="color:#62656B">—</span> Le client est roi.</span><span lang="en"><span style="color:#62656B">—</span> Less is more.</span></div>
+<a href="https://www.linkedin.com/in/outman-h-a38a131b/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:2px;font-size:17px;font-weight:600;color:#111214;text-decoration:none;border-bottom:1px solid #111214">LinkedIn →</a>
+</div>
+</div>
+<a class="tx" href="https://calendly.com/outman-haytoumi/30min?hide_gdpr_banner=0&background_color=f7f7f5&text_color=111214&primary_color=111214" target="_blank" rel="noopener" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/outman-haytoumi/30min?hide_gdpr_banner=0&background_color=f7f7f5&text_color=111214&primary_color=111214'});return false}" style="animation-range: entry 30% cover 50%; align-self: flex-start; background: #111214; color: #F7F7F5; text-decoration: none; font-size: 18px; font-weight: 700; padding: 18px 32px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: 999px;">Book a demo →</a>
 <div style="margin: 20px 0 0; align-self: flex-end; text-align: right; display: flex; flex-direction: column; gap: 4px;"><span class="slogan-f" style="font-family: 'Instrument Sans', Inter, system-ui, sans-serif; font-size: 18px; color: #111214;">To the point.</span><span style="font-size: 14px; color: #62656B;">Spektakl studio</span></div>
 </div>
 </footer>
@@ -607,7 +687,7 @@ function player(root,frame,o){var TT=[],tick,q=function(s){return [].slice.call(
  function at(ms,f){TT.push(setTimeout(f,o+ms))}
  function reset(){TT.forEach(clearTimeout);TT=[];clearInterval(tick);var pn0=frame.closest('.np-pin');if(pn0&&root.classList.contains('np-l')){pn0.classList.remove('done');window.__npDone=false}q('.o,.f,.in').forEach(function(e){e.classList.remove('o','f','in')});tm.textContent=fmt(110)}
  function measure(){var R=root.getBoundingClientRect(),cx=R.left+R.width/2;q('.sh,.skl').forEach(function(e){e.style.removeProperty('--dx');e.style.removeProperty('--dy')});var m=q('.sh,.skl').map(function(e){var r=e.getBoundingClientRect();return [e,cx-(r.left+r.width/2),R.bottom-r.top]});m.forEach(function(a){if(a[0].classList.contains('nm'))return;a[0].style.setProperty('--dx',a[1]+'px');a[0].style.setProperty('--dy',a[2]+'px')})}
- measure();addEventListener('resize',function(){reset();measure()});
+ measure();var lw=innerWidth;addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;reset();measure();if(on)play()});addEventListener('spk-aud',function(){reset();measure();if(on)play()});
  function play(){reset();
   var S=q('.ln,.sh:not(.xfer),.skl'),G=7,e1=60+S.length*G+600;
   S.forEach(function(e,i){at(60+i*G,function(){e.classList.add('o')})});
