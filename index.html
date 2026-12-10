@@ -395,7 +395,7 @@ window.__zm2=f;
 .cx h2.wp::after{content:".";color:var(--acc)}
 .cx .mdb-run{position:relative}
 @media (min-width:900px){.cx .mdb-run{height:calc(100vh + var(--run))}.cx .mdb{position:sticky;top:max(24px,calc(50vh - 330px))}}
-@media (max-width:899px){.cx .mdb{--fw:min(268px,calc(64vw + 18px),calc((100svh - 60px)*9/19.5 + 18px))}.cx .mdb figure{width:var(--fw)!important}.cx .mdb::after{content:"";flex-basis:100%;height:var(--sp)}.cx .mdb figure:nth-child(2){position:sticky;top:max(12px,calc(50vh - var(--fw)*1.083 - 14px))}}
+@media (max-width:899px){.cx .mdb{--fw:min(318px,calc((100vw - 61px)*.76 + 18px),calc((100svh - 60px)*9/19.5 + 18px))}.cx .mdb figure{width:var(--fw)!important}.cx .mdb::after{content:"";flex-basis:100%;height:var(--sp)}.cx .mdb figure:nth-child(2){position:sticky;top:max(12px,calc(50vh - var(--fw)*1.083 - 14px))}}
 .cx .mdb{display:flex;justify-content:center;gap:clamp(24px,6vw,96px);flex-wrap:wrap}
 .cx .mdb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px;width:min(300px,76vw)}
 .cx .mdb .dev-ph{width:100%;box-sizing:border-box}
@@ -700,7 +700,7 @@ var css=`
 #groupchat .gc-p .rx{font-size:3.2cqw;padding:.3cqw 1.6cqw}
 #groupchat .gc-p .sn,#groupchat .gc-p .tm{right:5.1cqw;font-size:3.2cqw;color:#616161;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){#groupchat .gc-o{display:none}}
-#groupchat .pf-mob .gc-mw{display:block;width:100%;max-width:340px;border-radius:8px;box-shadow:0 24px 60px rgba(22,20,18,.3)}#groupchat .pf-mob .gc-mw img{width:100%!important;max-width:none!important;box-shadow:none!important;animation:none!important}@supports (animation-timeline:view()){#groupchat .pf-mob .gc-mw{animation:inR linear both;animation-timeline:view();animation-range:entry 0% cover 45%}}@media (prefers-reduced-motion:reduce){#groupchat .pf-mob .gc-mw{animation:none}}
+#groupchat .pf-mob .gc-mw{display:block;width:76%;max-width:300px;margin:0 auto;align-self:center;border-radius:8px;box-shadow:0 24px 60px rgba(22,20,18,.3)}#groupchat .pf-mob .gc-mw img{width:100%!important;max-width:none!important;box-shadow:none!important;animation:none!important}@supports (animation-timeline:view()){#groupchat .pf-mob .gc-mw{animation:inR linear both;animation-timeline:view();animation-range:entry 0% cover 45%}}@media (prefers-reduced-motion:reduce){#groupchat .pf-mob .gc-mw{animation:none}}
 .gc-sp,.gc-pin .pf-facts{display:none}@media (min-width:900px){#groupchat [data-v=after] .pf-duo>.gc-sp{display:block;flex:none;height:38vh}#groupchat .gc-pin{align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:36px;position:sticky;top:var(--pin-top,16px)}#groupchat .gc-pin>.dev-ph{flex:none!important;width:22%!important}#groupchat .gc-pin .pf-facts{display:flex;align-self:stretch}#groupchat:has([data-k=g][data-v=after]:not([hidden])) .pf-facts.gc-orig{display:none!important}}`;
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var EYE='<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-.12em;margin-right:.3em"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
